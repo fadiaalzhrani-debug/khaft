@@ -12,7 +12,7 @@
     ['living', 1200, 1600, 'الصالة', 'Living room', 36], ['tub', 1200, 1600, 'الحوض', 'Bathtub', 34], ['dining', 1200, 1600, 'السفرة', 'Dining table', 40], ['master', 1200, 1220, 'الغرفة الرئيسية', 'Main bedroom', 46],
     ['majlis', 1200, 1000, 'الجلسة قبل السجادة', 'The room before the rug', 40], ['twin', 1200, 1600, 'غرفة السريرين', 'Twin room', 60], ['tvwall', 700, 1050, 'جدار التلفزيون', 'TV wall', 50], ['master-tub', 1200, 1000, 'السرير والحوض', 'Bed and bathtub', 72], ['single', 1010, 945, 'رأس السرير', 'Headboard light', 42]];
   const folds = $('#folds');
-  PH.forEach(([f, w, h, ar, en, fx], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.innerHTML = `<img src="images/${f}-s.webp" srcset="images/${f}-s.webp 640w, images/${f}.webp ${w}w" sizes="(max-width:800px) 80vw, 46vw" width="${w}" height="${h}" loading="lazy" style="object-position:${fx}% 50%"><span></span>`; folds.append(b); });
+  PH.forEach(([f, w, h, ar, en, fx], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.innerHTML = `<img src="../images/${f}-s.webp" srcset="../images/${f}-s.webp 640w, ../images/${f}.webp ${w}w" sizes="(max-width:800px) 80vw, 46vw" width="${w}" height="${h}" loading="lazy" style="object-position:${fx}% 50%"><span></span>`; folds.append(b); });
   const I = {
     sofa: '<path d="M8 26v-7a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v7"/><path d="M8 24a4 4 0 0 0-4 4v9h40v-9a4 4 0 0 0-8 0v3H12v-3a4 4 0 0 0-4-4z"/><path d="M24 14v17M9 37v4M39 37v4"/>',
     table: '<path d="M4 22h40"/><path d="M10 22 7 42M38 22l3 20"/><path d="M24 4v5"/><path d="M15 16a9 8 0 0 1 18 0z"/><path d="M15 42v-9a4 4 0 0 1 8 0M25 33a4 4 0 0 1 8 0v9"/>',
@@ -47,7 +47,7 @@
 
   /* ---------- المسرح ---------- */
   const hero = $('#hero'), wand = $('#wand'), cord = $('#cord'), pull = $('#pull'), end = $('#end'), cv = $('#stage');
-  const S = window.Stage ? Stage(cv, { room: 'images/living-off.webp', maps: 'images/living-maps.webp', logo: KANAF_LOGO }) : null;
+  const S = window.Stage ? Stage(cv, { room: '../images/living-off.webp', maps: '../images/living-maps.webp', logo: KANAF_LOGO }) : null;
   /* متصفح بدون WebGL: نفس المفاتيح تبدّل بين صور جاهزة */
   function flat() {
     if (flat.on) return; flat.on = 1; if (S) S.stop(); const pic = document.createElement('div'); pic.id = 'stage'; cv.replaceWith(pic); root.classList.add('no-stage'); body.classList.add('open', 'night'); body.classList.remove('shut'); const bs = $$('.plate [data-l]'), sun = $('#sun');
@@ -137,7 +137,7 @@
 
   /* ---------- الضوء ---------- */
   const lightSec = $('#light'); let glow = null, glowTried = false;
-  function glowNear(on) { if (on && !glowTried) { glowTried = true; glow = window.Glow && Glow($('#glow'), 'images/tub.webp', lightSec); if (!glow) { $('#glow').style.background = '#120d18 url(images/tub.webp) center/cover'; $('#glow').classList.add('on'); } } if (!glow) return; if (on) { glow.resize(); glow.start(); } else glow.stop(); }
+  function glowNear(on) { if (on && !glowTried) { glowTried = true; glow = window.Glow && Glow($('#glow'), '../images/tub.webp', lightSec); if (!glow) { $('#glow').style.background = '#120d18 url(../images/tub.webp) center/cover'; $('#glow').classList.add('on'); } } if (!glow) return; if (on) { glow.resize(); glow.start(); } else glow.stop(); }
 
   /* ---------- التمرير ---------- */
   let tick = false, tubAsked = false; const bar = $('#bar'), heroBits = $$('.hero-text>*'), DAWN = [[0, 18, 13, 24], [.26, 43, 33, 56], [.52, 124, 97, 112]];   // أول ألوان تدرج #morning
@@ -146,7 +146,7 @@
     tick = false; const vh = innerHeight, y = scrollY, er = end.getBoundingClientRect(), lr = lightSec.getBoundingClientRect(), tr = tour.getBoundingClientRect(), mr = $('#morning').getBoundingClientRect();
     const inHero = y < hero.offsetHeight - 70, inEnd = er.top < vh; body.classList.toggle('at-hero', inHero);
     body.classList.toggle('at-dark', (tr.top <= 40 && tr.bottom > 40) || (lr.top <= 40 && lr.bottom > 40) || (mr.top <= 40 && mr.top > -mr.height * .30)); body.classList.toggle('at-end', er.top < vh * .55);
-    if (tr.top < vh && tr.bottom > 0) tourAt(vh); if (!tubAsked && tr.top < vh * .5) { tubAsked = true; new Image().src = 'images/tub.webp'; }
+    if (tr.top < vh && tr.bottom > 0) tourAt(vh); if (!tubAsked && tr.top < vh * .5) { tubAsked = true; new Image().src = '../images/tub.webp'; }
     bar.style.setProperty('--bar', tr.top <= 40 && tr.bottom > 40 ? tour.style.backgroundColor : mr.top <= 40 ? dawn((40 - mr.top) / mr.height) : '#120d18');
     if (y < hero.offsetHeight) heroBits.forEach(e => { const r = e.getBoundingClientRect(); e.style.opacity = y < 8 ? '' : clamp((r.top - 62) / 50, 0, 1); });
     glowNear(lr.top < vh * 1.05 && lr.bottom > -40);
@@ -167,7 +167,7 @@
   folds.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || phone()) return; const b = e.target.closest('button'); if (b) setOn(+b.dataset.i); });
   folds.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b) setOn(+b.dataset.i); });
   const box = $('#box'), bi = $('img', box), bc = $('figcaption', box); let cur = 0;
-  const show = i => { cur = (i + PH.length) % PH.length; const p = PH[cur]; bi.src = `images/${p[0]}.webp`; bi.width = p[1]; bi.height = p[2]; bi.alt = bc.textContent = p[lang === 'en' ? 4 : 3]; };
+  const show = i => { cur = (i + PH.length) % PH.length; const p = PH[cur]; bi.src = `../images/${p[0]}.webp`; bi.width = p[1]; bi.height = p[2]; bi.alt = bc.textContent = p[lang === 'en' ? 4 : 3]; };
   folds.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!phone() && !b.classList.contains('on')) { setOn(+b.dataset.i); return; } show(+b.dataset.i); box.showModal(); };
   $('.x', box).onclick = () => box.close(); $('.pv', box).onclick = () => show(cur - 1); $('.nx', box).onclick = () => show(cur + 1); box.onclick = e => { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); };
   box.onkeydown = e => { const f = lang === 'en' ? 1 : -1; if (e.key === 'ArrowRight') show(cur + f); if (e.key === 'ArrowLeft') show(cur - f); };

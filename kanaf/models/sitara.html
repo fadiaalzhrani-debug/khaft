@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كنف | شاليه بإضاءة على مزاجك</title>
+<meta name="claude:search" content="موقع شاليه كنف. الصفحة تبدأ بستارة قماش تنسحب وتكشف صالة الشاليه بإضاءة حية يتحكم فيها الزائر، بعدها جولة في الغرف من المغرب إلى الضحى ومعرض صور، وتقويم يجهز رسالة واتساب للاستفسار عن الحجز. متوفر بالعربي والإنجليزي.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="كنف شاليه بصالة واسعة وسفرة لأربعة وغرفة رئيسية فيها حوض وغرفة بسريرين. اسحب الستارة، جرّب الإضاءة، واسأل عن ليلتك على واتساب.">
+<meta name="theme-color" content="#221722">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كنف">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://khafet.com/kanaf/">
+<meta property="og:title" content="كنف | شاليه بإضاءة على مزاجك">
+<meta property="og:description" content="اسحب الستارة، جرّب الإضاءة، واسأل عن ليلتك.">
+<meta property="og:image" content="https://khafet.com/kanaf/images/og-kanaf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="../images/living-off.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="../images/living-maps.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="../css/booking.css">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="night at-hero">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="30 18 610 304"><g fill="none" stroke="currentColor" stroke-linejoin="round"><path stroke-width="30" d="M150 36C190 70 210 78 260 78H556a54 54 0 0 1 54 54V246a54 54 0 0 1-54 54H120c-46 0-70-26-70-66"/><path stroke-width="30" d="M438 300V210"/><circle cx="246" cy="250" r="48" stroke-width="30"/><path stroke-width="6" d="M438 78V128M246 78V112"/></g><path fill="currentColor" d="M407 158a31 31 0 0 1 62 0zM215 142a31 31 0 0 1 62 0z"/></symbol>
+</defs></svg>
+
+<div id="cloth" aria-hidden="true"></div><canvas id="stage" aria-hidden="true"></canvas>
+<a class="skip" href="#book" data-en="Skip to booking">انتقل إلى الحجز</a>
+
+<header id="bar">
+  <a class="brand" href="#top" aria-label="كنف" data-en-label="Kanaf"><svg><use href="#logo"/></svg></a>
+  <nav aria-label="أقسام الصفحة" data-en-label="Sections">
+    <a href="#tour" data-en="The evening">الجولة</a>
+    <a href="#light" data-en="The light">الإضاءة</a>
+    <a href="#rooms" data-en="Photos">الصور</a>
+    <a href="#house" data-en="The house">البيت</a>
+  </nav>
+  <span class="mslot"></span>
+  <button id="lang" type="button" lang="en" aria-label="EN: Switch to English">EN</button>
+  <a class="cta" href="#book" data-en="Ask us">اسأل عن ليلتك</a>
+</header>
+
+<main id="top">
+  <section id="hero" aria-label="كنف" data-en-label="Kanaf">
+    <button id="wand" type="button" aria-label="اسحب الستارة" data-en-label="Pull the curtain"><i></i><b data-en="Pull the curtain">اسحب الستارة</b></button>
+    <svg id="cord" aria-hidden="true"><path/><circle r="7"/></svg>
+    <button id="pull" type="button" aria-label="اسحب سلك المصباح" data-en-label="Pull the lamp cord"></button>
+    <div class="hero-text">
+      <h1 data-en="Tonight, in Kanaf">الليلة في كنف</h1>
+      <p data-en="A living room with two sofas, a table for four, a main bedroom with its own bathtub, and a twin room.">صالة بكنبتين، سفرة لأربعة، غرفة رئيسية فيها حوض استحمام، وغرفة بسريرين.</p>
+      <div class="plate" role="group" aria-label="إضاءة الصالة" data-en-label="Living room lights">
+        <button type="button" data-l="0" aria-pressed="false"><i></i><span data-en="Curtain">الستارة</span></button>
+        <button type="button" data-l="1" aria-pressed="false"><i></i><span data-en="Lamp">المصباح</span></button>
+        <button type="button" data-l="2" aria-pressed="false"><i></i><span data-en="Wall">الجدار</span></button>
+        <button type="button" id="sun" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-en="Daylight">النهار</span></button>
+      </div>
+      <p class="tip" data-en="Every switch works. This is the real living room.">كل مفتاح يشتغل. هذي صالة كنف نفسها.</p>
+    </div>
+  </section>
+
+  <section id="word">
+    <p class="big" data-en='You close the door, <img src="../images/d-floor.webp" alt="" loading="lazy" fetchpriority="low" class="p-chev"> dim the lights, <img src="../images/d-dome.webp" alt="" loading="lazy" fetchpriority="low" class="p-dome"> draw the curtain, <img src="../images/d-curtain.webp" alt="" loading="lazy" fetchpriority="low" class="p-arch"> and the rest is quiet.'>تقفل الباب، <img src="../images/d-floor.webp" alt="" loading="lazy" fetchpriority="low" class="p-chev"> تخفف الإضاءة، <img src="../images/d-dome.webp" alt="" loading="lazy" fetchpriority="low" class="p-dome"> تسحب الستارة، <img src="../images/d-curtain.webp" alt="" loading="lazy" fetchpriority="low" class="p-arch"> والباقي هدوء.</p>
+    <p class="gloss" data-en="<b>Kanaf</b>, in Arabic: a side, a shelter, a sheltering care. A bird's two wings are its <i>kanafs</i>.">«<b>كَنَف</b>» في اللغة: الجانب والستر والرعاية. وكنفا الطائر: جناحاه.</p>
+  </section>
+
+  <section id="tour" aria-label="الجولة" data-en-label="The evening">
+    <div class="pin">
+      <div class="sky" aria-hidden="true"><svg viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M10 116Q300-86 590 116"/></svg><i id="moon"></i></div>
+      <div class="frames">
+        <figure><img src="../images/living-night.webp" srcset="../images/living-night-s.webp 640w, ../images/living-night.webp 1200w" sizes="(max-width:800px) 92vw, 44vw" loading="lazy" fetchpriority="low" alt="صالة كنف مساءً: كنبتان وثلاث طاولات خشب ومصباح قبة" data-en-alt="Kanaf living room in the evening: two sofas, three wooden tables and a dome lamp"></figure>
+        <figure><img src="../images/dining.webp" srcset="../images/dining-s.webp 640w, ../images/dining.webp 1200w" sizes="(max-width:800px) 92vw, 44vw" loading="lazy" alt="طاولة طعام لأربعة تحت مصباح قبة" data-en-alt="Dining table for four under a dome lamp"></figure>
+        <figure><img src="../images/tvwall.webp" loading="lazy" alt="تلفزيون داخل جدار أبيض منحنٍ بخطوط سوداء" data-en-alt="Television set into a curved white wall with black lines"></figure>
+      </div>
+      <div class="marks" aria-hidden="true"><img class="m-round" src="../images/d-tables.webp" alt="" loading="lazy" fetchpriority="low"><img class="m-dome" src="../images/d-dome.webp" alt="" loading="lazy" fetchpriority="low"><img class="m-slot" src="../images/d-pillow.webp" alt="" loading="lazy" fetchpriority="low"></div>
+      <div class="says">
+        <article><h2 data-en="Sunset">المغرب</h2><h3 data-en="The living room">الصالة</h3><p data-en="Two sofas around one corner, three wooden tables, and a dome lamp that gathers the light in the middle.">كنبتان على ركن واحد، ثلاث طاولات خشب، ومصباح قبة يجمع الضوء في الوسط.</p></article>
+        <article><h2 data-en="Dinner">العشاء</h2><h3 data-en="The table">السفرة</h3><p data-en="A table for four under the lamp, with the coffee corner two steps away.">طاولة لأربعة تحت المصباح، وركن القهوة على بعد خطوتين.</p></article>
+        <article><h2 data-en="Late">السهرة</h2><h3 data-en="The screen">الشاشة</h3><p data-en="The television sits in a curved white wall in the middle of the house, as if it floats above the floor.">التلفزيون داخل جدار أبيض منحنٍ في وسط البيت، كأنه طايف فوق الأرضية.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="light" aria-label="آخر الليل" data-en-label="After midnight">
+    <canvas id="glow" aria-hidden="true"></canvas>
+    <div class="light-text"><h2 data-en="After midnight">آخر الليل</h2><p data-en="The bathtub stands by the curtain, under a woven lamp.">الحوض جنب الستارة، وفوقه مصباح منسوج.</p><p class="tip" data-en="Move across the fabric. The light follows you.">مرّر إصبعك على القماش، والضوء يتبعك.</p></div>
+  </section>
+
+  <section id="morning">
+    <article class="sleep"><figure><img src="../images/master.webp" srcset="../images/master-s.webp 640w, ../images/master.webp 1200w" sizes="(max-width:800px) 100vw, 58vw" loading="lazy" alt="الغرفة الرئيسية: سرير كبير وحوض استحمام جنب الستارة" data-en-alt="Main bedroom: a large bed and a bathtub by the curtain"></figure><div><h2 data-en="Sleep">النوم</h2><h3 data-en="The main bedroom">الغرفة الرئيسية</h3><p data-en="A large bed with an upholstered headboard, and the bathtub in the same room.">سرير كبير برأس منجّد، والحوض في نفس الغرفة.</p></div></article>
+    <article class="wake"><figure><img src="../images/twin.webp" srcset="../images/twin-s.webp 640w, ../images/twin.webp 1200w" sizes="(max-width:800px) 100vw, 42vw" loading="lazy" alt="غرفة بسريرين ومرآة طويلة وستارة" data-en-alt="Twin bedroom with a tall mirror and a curtain"></figure><div><h2 data-en="Morning">الضحى</h2><h3 data-en="The twin room">غرفة السريرين</h3><p data-en="Two beds, a tall mirror, and a curtain from ceiling to floor.">سريران ومرآة طويلة، وستارة من السقف إلى الأرض.</p></div></article>
+  </section>
+
+  <section id="rooms">
+    <h2 data-en="Open the folds">افتح الثنيات</h2>
+    <div class="folds" id="folds"></div>
+  </section>
+
+  <section id="house">
+    <h2 data-en="What you will find">وش بتلقى في البيت</h2>
+    <ul class="has" id="has"></ul>
+    <dl class="facts" id="facts" hidden></dl>
+  </section>
+
+  <section id="book">
+    <h2 data-en="Choose your night">اختر ليلتك</h2>
+    <div id="booking"></div>
+  </section>
+</main>
+
+<footer id="end">
+  <div class="end-in">
+    <p class="bye" data-en="Good night">تصبح على خير</p>
+    <div class="end-row"><p id="legal"></p><nav id="links" aria-label="روابط" data-en-label="Links"></nav><a href="#top" data-en="Open the curtain again">افتح الستارة من جديد</a></div>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="صورة مكبرة" data-en-label="Enlarged photo"><button type="button" class="x" aria-label="إغلاق" data-en-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button type="button" class="pv" aria-label="السابقة" data-en-label="Previous"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="nx" aria-label="التالية" data-en-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></dialog>
+
+<script src="../config.js" fetchpriority="high"></script>
+<script src="../js/pace.js" fetchpriority="high"></script>
+<script src="../js/stage.js" fetchpriority="high"></script>
+<script src="../js/glow.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/site.js" fetchpriority="high"></script>
+<script src="../js/models.js"></script>
+</body>
+</html>

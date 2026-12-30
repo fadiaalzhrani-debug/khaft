@@ -1,25 +1,26 @@
-/* معرض النماذج الخمسة: زر في أعلى كل صفحة يفتح النماذج جنب بعض.
-   بعد اعتماد نموذج واحد حط modelsBar: false في config.js ويختفي الزر. */
+/* التصاميم السابقة: زر في أعلى صفحاتها يفتحها جنب بعض ومعها الموقع الحالي.
+   الموقع الحالي (index.html) ما يستخدم هذا الملف. */
 (function () {
   'use strict';
   if (window.KANAF && window.KANAF.modelsBar === false) return;
   const slot = document.querySelector('.mslot'); if (!slot) return;
-  const here = document.documentElement.dataset.model || 'sitara', up = here === 'sitara' ? '' : '../';
+  const here = document.documentElement.dataset.model || 'sitara', up = '../';
   const M = [
-    ['sitara', 'الستارة', 'تنسحب وتكشف الصالة، والإضاءة بيدك', 'index.html'],
+    ['home', 'الموقع', 'الموقع العقاري الحالي', 'index.html'],
+    ['sitara', 'الستارة', 'تنسحب وتكشف الصالة، والإضاءة بيدك', 'models/sitara.html'],
     ['film', 'الفيلم', 'ستة مشاهد، والحجز تذكرة سينما', 'models/film.html'],
     ['kashida', 'الكشيدة', 'الكلمة تمتد وتفتح نافذة على الغرفة', 'models/kashida.html'],
     ['khayt', 'الخيط', 'خيط واحد يلف على قطع البيت', 'models/khayt.html'],
     ['mujassam', 'المجسّم', 'بيت ثلاثي الأبعاد تلفه بإصبعك', 'models/mujassam.html']
   ];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
-  const b = el('button', 'mbar'); b.type = 'button'; b.lang = 'ar'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-label', 'شوف النماذج الخمسة'); b.append(el('i'), el('span', '', 'النماذج')); slot.append(b);
+  const b = el('button', 'mbar'); b.type = 'button'; b.lang = 'ar'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-label', 'شوف كل النماذج'); b.append(el('i'), el('span', '', 'النماذج')); slot.append(b);
 
   let d = null;
   function build() {
     d = el('dialog', 'mdl'); d.dir = 'rtl'; d.lang = 'ar'; d.setAttribute('aria-label', 'نماذج موقع كنف');
     const top = el('div', 'mdl-top'), x = el('button', 'mdl-x'); x.type = 'button'; x.setAttribute('aria-label', 'إغلاق'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>'; x.onclick = () => d.close();
-    top.append(el('strong', '', 'خمسة نماذج، اضغط وادخل'), x);
+    top.append(el('strong', '', 'اضغط على النموذج وادخل'), x);
     const row = el('div', 'mdl-row');
     M.forEach(([k, name, line, href]) => {
       const a = el('a'); a.href = up + href; if (k === here) { a.setAttribute('aria-current', 'page'); a.addEventListener('click', e => { e.preventDefault(); d.close(); }); }
