@@ -1226,7 +1226,20 @@ footer nav a:hover {
   .brand {
     margin-inline-end: auto;
   }
+  /* الشريط يقص اللي يطلع عنه، فحد التركيز داخل الصورة */
+  .pan:focus-visible {
+    outline: 0;
+  }
+  .pan:focus-visible .pic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 3px solid var(--acc);
+    border-radius: 4px;
+  }
   #strip {
+    height: min(64vh, 640px);
     height: min(64svh, 640px);
     gap: 10px;
     overflow-x: auto;
@@ -1317,6 +1330,7 @@ footer nav a:hover {
   }
   /* الاسم والوصف يظهرون من أول شاشة فوق الشريط السفلي */
   #strip {
+    height: clamp(290px, calc(100vh - 372px), 620px);
     height: clamp(290px, calc(100svh - 298px), 620px);
   }
   .head {
