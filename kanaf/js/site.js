@@ -137,15 +137,19 @@
 
   /* ---------- الضوء ---------- */
   const lightSec = $('#light'); let glow = null, glowTried = false;
-  function glowNear(on) { if (on && !glowTried) { glowTried = true; glow = window.Glow && Glow($('#glow'), 'images/tub.webp', lightSec); if (!glow) $('#glow').style.background = '#120d18 url(images/tub.webp) center/cover'; } if (!glow) return; if (on) { glow.resize(); glow.start(); } else glow.stop(); }
+  function glowNear(on) { if (on && !glowTried) { glowTried = true; glow = window.Glow && Glow($('#glow'), 'images/tub.webp', lightSec); if (!glow) { $('#glow').style.background = '#120d18 url(images/tub.webp) center/cover'; $('#glow').classList.add('on'); } } if (!glow) return; if (on) { glow.resize(); glow.start(); } else glow.stop(); }
 
   /* ---------- التمرير ---------- */
-  let tick = false;
+  let tick = false, tubAsked = false; const bar = $('#bar'), heroBits = $$('.hero-text>*'), DAWN = [[0, 18, 13, 24], [.26, 43, 33, 56], [.52, 124, 97, 112]];   // أول ألوان تدرج #morning
+  const dawn = p => { const i = p < DAWN[1][0] ? 0 : 1, a = DAWN[i], b = DAWN[i + 1], t = clamp((p - a[0]) / (b[0] - a[0]), 0, 1); return `rgb(${[1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * t)).join()})`; };
   function onScroll() {
     tick = false; const vh = innerHeight, y = scrollY, er = end.getBoundingClientRect(), lr = lightSec.getBoundingClientRect(), tr = tour.getBoundingClientRect(), mr = $('#morning').getBoundingClientRect();
     const inHero = y < hero.offsetHeight - 70, inEnd = er.top < vh; body.classList.toggle('at-hero', inHero);
     body.classList.toggle('at-dark', (tr.top <= 40 && tr.bottom > 40) || (lr.top <= 40 && lr.bottom > 40) || (mr.top <= 40 && mr.top > -mr.height * .30)); body.classList.toggle('at-end', er.top < vh * .55);
-    if (tr.top < vh && tr.bottom > 0) tourAt(vh); glowNear(lr.top < vh * 1.05 && lr.bottom > -40);
+    if (tr.top < vh && tr.bottom > 0) tourAt(vh); if (!tubAsked && tr.top < vh * .5) { tubAsked = true; new Image().src = 'images/tub.webp'; }
+    bar.style.setProperty('--bar', tr.top <= 40 && tr.bottom > 40 ? tour.style.backgroundColor : mr.top <= 40 ? dawn((40 - mr.top) / mr.height) : '#120d18');
+    if (y < hero.offsetHeight) heroBits.forEach(e => { const r = e.getBoundingClientRect(); e.style.opacity = y < 8 ? '' : clamp((r.top - 62) / 50, 0, 1); });
+    glowNear(lr.top < vh * 1.05 && lr.bottom > -40);
     if (!S || !S.ready || flat.on) return;
     if (inEnd) {
       if (scene !== 'end') { scene = 'end'; S.box = [0, 0, S.W, Math.max(cv.clientHeight, S.W * .62)]; S.focus = [.44, .36]; S.fade = 0; S.parT = [0, 0]; }

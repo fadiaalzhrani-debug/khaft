@@ -12,10 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="../css/booking.css">
 <style>
-:root{--big:"Lalezar","Rubik",sans-serif;--txt:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;--m:clamp(18px,3.400vw,56px);--now-bg:#f8bfd3;--now-fg:#0b5a41}
+@property --now-bg{syntax:"<color>";inherits:true;initial-value:#f8bfd3}
+:root{--big:"Lalezar","Rubik",sans-serif;--txt:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;--m:clamp(18px,3.400vw,56px);--now-bg:#f8bfd3;--now-fg:#0b5a41;transition:--now-bg .25s}
 *{box-sizing:border-box;min-width:0}body{margin:0;font:600 19px/1.6 var(--txt);color:var(--now-fg);background:#1f1147;overflow-x:clip}h1,h2,p{margin:0;font-weight:inherit}img{display:block}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:focus-visible{outline:4px solid currentColor;outline-offset:4px}
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;padding:16px var(--m);color:var(--now-fg);transition:color .3s;pointer-events:none}header>*{pointer-events:auto}.inbook header{background:#ffc83a}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:14px;padding:16px var(--m);color:var(--now-fg);transition:color .3s;pointer-events:none}header>*{pointer-events:auto}header::before{content:"";position:absolute;inset:0 0 -9px;z-index:-1;background:linear-gradient(var(--now-bg) 58%,transparent)}.inbook header{background:#ffc83a}
 .logo{font:400 44px/1 var(--big);text-decoration:none;padding-top:6px}.go{margin-inline-start:auto;background:var(--now-fg);color:var(--now-bg);text-decoration:none;font-weight:700;font-size:19px;line-height:1.2;padding:15px 24px 12px;border-radius:99px;transition:background .3s,color .3s,transform .3s}.go:hover{transform:scale(1.050)}.mslot{order:3}
 .k{background:var(--bg);color:var(--fg);height:230vh;height:230svh;position:relative}.k.first{height:150vh;height:150svh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.pin.on{cursor:grabbing}
@@ -88,10 +89,10 @@ function draw(s,t,dt){
   s.img.style.transform=`scale(${(1.14-.14*e2).toFixed(4)}) translateX(${(-s.px*2.2).toFixed(2)}%)`;
 }
 let last=0,cur=-1;function tick(now){const dt=Math.min((now-last)/1000||.016,.034);last=now;
-  let f=0;S.forEach((s,i)=>{const r=s.el.getBoundingClientRect();if(r.top<H*.32)f=i;if(r.bottom<-50||r.top>H+50){s.p=r.top>0?0:1;return}
+  let f=0;S.forEach((s,i)=>{const r=s.el.getBoundingClientRect();if(r.top<36)f=i;if(r.bottom<-50||r.top>H+50){s.p=r.top>0?0:1;return}
     let g=cl(-r.top/Math.max(1,r.height-H)*1.08);if(!i){s.intro=Math.min(1,s.intro+dt/2.6);g=Math.max(g,s.intro>.18?(s.intro-.18)/.82:0)}
     if(still)g=1;s.p+=(g-s.p)*Math.min(1,dt*(i?7:20));draw(s,now/1000,dt)});
-  const bt=document.getElementById('book').getBoundingClientRect().top,bk=bt<H*.12?6:f;document.body.classList.toggle('inbook',bt<-40);if(bk!==cur){cur=bk;const c=bk===6?['#ffc83a','#1f1147']:[S[bk].el.style.getPropertyValue('--bg'),S[bk].el.style.getPropertyValue('--fg')];const rs=document.documentElement.style;rs.setProperty('--now-bg',c[0]);rs.setProperty('--now-fg',c[1]);document.querySelector('meta[name=theme-color]').content=c[0]}
+  const bt=document.getElementById('book').getBoundingClientRect().top,bk=bt<36?6:f;document.body.classList.toggle('inbook',bt<-40);if(bk!==cur){cur=bk;const c=bk===6?['#ffc83a','#1f1147']:[S[bk].el.style.getPropertyValue('--bg'),S[bk].el.style.getPropertyValue('--fg')];const rs=document.documentElement.style;rs.setProperty('--now-bg',c[0]);rs.setProperty('--now-fg',c[1]);document.querySelector('meta[name=theme-color]').content=c[0]}
   if(scrollY>H*.25)document.querySelector('.tug').classList.add('off');nightsDraw(dt);requestAnimationFrame(tick)}
 
 /* كم ليلة؟ */
