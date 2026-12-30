@@ -61,7 +61,7 @@ html[dir=rtl] #wand b{left:14px;transform:none}html[dir=ltr] #wand b{left:auto;r
 .frames figure{position:absolute;inset:0;overflow:hidden;border-start-end-radius:clamp(70px,9vw,150px)}.frames img{width:100%;height:100%;object-fit:cover}
 .frames figure+figure{--p:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--p)*8.3334%),transparent calc(var(--p)*8.3334%) 8.3334%);mask:repeating-linear-gradient(90deg,#000 0 calc(var(--p)*8.3334%),transparent calc(var(--p)*8.3334%) 8.3334%)}
 .marks{position:absolute;bottom:9svh;inset-inline-end:calc(clamp(40px,9vw,150px) + min(78svh,840px)*.75 - clamp(60px,6vw,110px));width:clamp(120px,14vw,224px);aspect-ratio:1}
-.marks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m-round{border-radius:50%}.m-dome{border-radius:50% 50% 14% 14%/62% 62% 14% 14%;object-position:50% 70%}.m-slot{border-radius:0 46% 0 0}
+.marks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m-round{border-radius:50%}.m-dome{border-radius:50% 50% 14% 14%/62% 62% 14% 14%;object-position:50% 70%}.m-slot{border-radius:0 46% 0 0;object-position:72% 50%}
 .says{position:absolute;inset-inline-start:var(--gut);top:50%;width:min(41%,600px);display:grid;transform:translateY(-50%)}.says article{grid-area:1/1;align-self:center}
 .says h2{font-size:clamp(62px,9.800vw,164px);line-height:1.250}.says h3{font-size:clamp(23px,2.300vw,36px);margin-top:4px}.says p{font-size:clamp(17px,1.400vw,21px);max-width:25em;margin-top:10px}
 

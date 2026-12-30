@@ -127,7 +127,7 @@ const stub=$('stub');KanafBooking($('bk'),{lang:'ar',onchange:o=>{const f=d=>d?o
 {const p=window.kanafPlatforms&&kanafPlatforms('ar');if(p){p.classList.add('plat');p.lastChild.remove();$('tk').after(p)}}
 stub.onclick=()=>{$('tk').classList.add('torn');setTimeout(()=>$('tk').classList.remove('torn'),2600)};
 new ResizeObserver(()=>stub.style.setProperty('--h',stub.offsetHeight+'px')).observe(stub);
-const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'ترخيص وزارة السياحة '+K.licence].filter(Boolean).join('، ');
+const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'رقم الترخيص '+K.licence].filter(Boolean).join('، ');
 }
 </script>
 </body>

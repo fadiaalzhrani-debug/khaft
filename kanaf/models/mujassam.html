@@ -87,7 +87,7 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;on&&!document.hidden?G.start
 /* لفة ترحيب */
 if(!still&&scrollY<10){G.spin.a=-.7;G.spin.ga=0}}
 const dl=$('dlg');document.querySelectorAll('.shot').forEach(s=>s.onclick=()=>{const i=s.querySelector('img'),b=dl.querySelector('img');b.src=i.dataset.big;b.alt=i.alt;dl.showModal()});dl.onclick=e=>{if(e.target!==dl.querySelector('img'))dl.close()};
-KanafBooking($('bk'),{lang:'ar'});const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'ترخيص وزارة السياحة '+K.licence].filter(Boolean).join('، ');
+KanafBooking($('bk'),{lang:'ar'});const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'رقم الترخيص '+K.licence].filter(Boolean).join('، ');
 }
 </script>
 </body>

@@ -104,7 +104,7 @@ function nightsDraw(dt){const w=N.clientWidth;if(!w)return;const uw=(G.w['كم']
   const n=Math.min(want,7),bx=x+nl.w*k,r=th*.37;[...nm.children].forEach((m,i)=>{const q=.34+.66*i/6,cx=bx+s-(i+.5)*s/n,cy=y-th/2,R=r*cl(s/n/(r*2.5)),f=(1-q)*R*2;m.setAttribute('d',`M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx} ${cy+R}A${Math.max(.1,Math.abs(R-f))} ${R} 0 0 ${q>.5?1:0} ${cx} ${cy-R}Z`)});
 }
 KanafBooking(document.getElementById('bk'),{lang:'ar',onchange:o=>{want=Math.max(1,o.nights||1);document.getElementById('hint').textContent=o.nights?(o.nights>7?'الكلمة وصلت آخرها: ':'')+o.fmt.nights(o.nights,'ar')+(o.nights>1?'، والكلمة تمددت معك.':'. زد ليلة وشف الكلمة.'):'اختر أيامك، وكل ليلة تزيدها تمد الكلمة.'}});
-const K=window.KANAF||{};document.getElementById('foot').textContent=['شاليه كنف',K.city,K.licence&&'ترخيص وزارة السياحة '+K.licence].filter(Boolean).join('، ');
+const K=window.KANAF||{};document.getElementById('foot').textContent=['شاليه كنف',K.city,K.licence&&'رقم الترخيص '+K.licence].filter(Boolean).join('، ');
 requestAnimationFrame(tick);
 }
 </script>

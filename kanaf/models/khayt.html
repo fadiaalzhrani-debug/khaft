@@ -39,10 +39,11 @@ footer{padding:20px var(--g) 90px;text-align:center;font-size:17px}
 @media(max-width:800px){
  #hero{padding-top:92px;padding-bottom:22px;justify-content:space-between}#hero>div:last-child{align-self:stretch;padding-left:20vw}.word{width:88vw;aspect-ratio:610/630}.lead{font-size:50px;line-height:1.75;text-align:start}.lead br{display:block}.try{font-size:17px;text-align:start;margin-top:14px}.past header{background:var(--paper)}header{padding-block:12px}
  .s{padding-bottom:0}.s .txt{position:relative!important;inset:auto!important;width:auto!important;padding-top:26px;padding-left:19vw}.via{display:block;left:-2vw;width:14vw;top:0;bottom:-6vw}.side{right:4px;width:12px;top:110px;bottom:-30px}.s h2{font-size:88px}.s p{font-size:20px}
- #s1{height:182vw}#s1 .circle{left:7vw;top:64vw;width:82vw}#s1 .tables{left:26vw;top:128vw;width:70vw}
- #s2{height:226vw}#s2 .arch{right:8vw;top:58vw;width:70vw;aspect-ratio:.8}#s2 .c1{left:49vw;top:152vw;width:38vw}#s2 .c2{left:7vw;top:156vw;width:38vw}
- #s3{height:248vw}#s3 .tub{left:3vw;top:60vw;width:92vw}#s3 .pill{right:9vw;top:156vw;width:50vw;aspect-ratio:.68}
- #s4{height:210vw}#s4 .bed{right:-6vw;top:64vw;width:104vw}#s4 .circle{left:14vw;top:134vw;width:66vw}
+ /* --d: النص بالبكسل والصور بعرض الشاشة، فالجوال الضيق يحتاج نزلة بسيطة حتى ما يمر الخيط على الكلام */
+ #s1{--d:max(0px,264px - 64vw);height:calc(182vw + var(--d))}#s1 .circle{left:7vw;top:calc(64vw + var(--d));width:82vw}#s1 .tables{left:26vw;top:calc(128vw + var(--d));width:70vw}
+ #s2{--d:max(0px,266px - 58vw);height:calc(226vw + var(--d))}#s2 .arch{right:8vw;top:calc(58vw + var(--d));width:70vw;aspect-ratio:.8}#s2 .c1{left:49vw;top:calc(152vw + var(--d));width:38vw}#s2 .c2{left:7vw;top:calc(156vw + var(--d));width:38vw}
+ #s3{--d:max(0px,258px - 60vw);height:calc(248vw + var(--d))}#s3 .tub{left:3vw;top:calc(60vw + var(--d));width:92vw}#s3 .pill{right:9vw;top:calc(156vw + var(--d));width:50vw;aspect-ratio:.68}
+ #s4{--d:max(0px,264px - 64vw);height:calc(210vw + var(--d))}#s4 .bed{right:-6vw;top:calc(64vw + var(--d));width:104vw}#s4 .circle{left:14vw;top:calc(134vw + var(--d));width:66vw}
  #book{padding-top:40px}#book h2{font-size:66px}.end{height:430px}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
@@ -140,7 +141,7 @@ function frame(now){
 }
 build();document.fonts&&document.fonts.ready.then(build);let rt,lh=document.documentElement.scrollHeight,lw=W;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight,w=document.documentElement.clientWidth;if(h===lh&&w===lw)return;lh=h;lw=w;clearTimeout(rt);rt=setTimeout(build,120)}).observe(document.body);
 KanafBooking($('bk'),{lang:'ar'});
-const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'ترخيص وزارة السياحة '+K.licence].filter(Boolean).join('، ');
+const K=window.KANAF||{};$('foot').textContent=['شاليه كنف',K.city,K.licence&&'رقم الترخيص '+K.licence].filter(Boolean).join('، ');
 requestAnimationFrame(frame);
 }
 </script>

@@ -4,8 +4,8 @@
   'use strict';
   const C = window.KANAF || {}, DAY = 864e5, KEY = 'kanaf-draft';
   const T = {
-    ar: { pickIn: 'اختر يوم الوصول', pickOut: 'والآن يوم المغادرة', clear: 'امسح التواريخ', prev: 'الشهر السابق', next: 'الشهر التالي', guests: 'عدد الأشخاص', less: 'أقل', more: 'أكثر', name: 'الاسم', namePh: 'اكتب اسمك', note: 'ملاحظة', notePh: 'مناسبة، وقت الوصول، أي طلب', msg: 'رسالتك جاهزة', send: 'أرسلها على واتساب', need: 'اختر التواريخ أولًا', book: 'احجز من', ask: 'عندك سؤال قبل؟ أرسله على واتساب:', gathern: 'جاذر إن', airbnb: 'Airbnb', hi: 'السلام عليكم، ودي أسأل عن توفر كنف.', in: 'الوصول', out: 'المغادرة', count: 'العدد', nameL: 'الاسم', noteL: 'ملاحظة', any: 'التواريخ: لم تتحدد بعد', cal: 'تقويم الحجز' },
-    en: { pickIn: 'Pick your arrival day', pickOut: 'Now your departure day', clear: 'Clear dates', prev: 'Previous month', next: 'Next month', guests: 'Guests', less: 'Fewer', more: 'More', name: 'Name', namePh: 'Your name', note: 'Note', notePh: 'Occasion, arrival time, any request', msg: 'Your message is ready', send: 'Send on WhatsApp', need: 'Pick your dates first', book: 'Book on', ask: 'A question first? Send it on WhatsApp:', gathern: 'Gathern', airbnb: 'Airbnb', hi: 'Hello, I would like to ask if Kanaf is available.', in: 'Arrival', out: 'Departure', count: 'Guests', nameL: 'Name', noteL: 'Note', any: 'Dates: not decided yet', cal: 'Booking calendar' }
+    ar: { pickIn: 'اختر يوم الوصول', pickOut: 'والآن يوم المغادرة', clear: 'امسح التواريخ', prev: 'الشهر السابق', next: 'الشهر التالي', guests: 'عدد الأشخاص', less: 'أقل', more: 'أكثر', name: 'الاسم', namePh: 'اكتب اسمك', note: 'ملاحظة', notePh: 'مناسبة، وقت الوصول، أي طلب', msg: 'رسالتك جاهزة', send: 'أرسلها على واتساب', need: 'اختر التواريخ أولًا', book: 'احجز من', ask: 'عندك سؤال قبل؟ أرسله على واتساب:', gathern: 'جاذر إن', airbnb: 'Airbnb', hi: 'السلام عليكم، ودي أسأل عن توفر كنف.', in: 'الوصول', out: 'المغادرة', count: 'العدد', nameL: 'الاسم', noteL: 'ملاحظة', any: 'التواريخ: لم تتحدد بعد', cal: 'تقويم الحجز', fits: n => 'الشاليه يتسع إلى ' + n },
+    en: { pickIn: 'Pick your arrival day', pickOut: 'Now your departure day', clear: 'Clear dates', prev: 'Previous month', next: 'Next month', guests: 'Guests', less: 'Fewer', more: 'More', name: 'Name', namePh: 'Your name', note: 'Note', notePh: 'Occasion, arrival time, any request', msg: 'Your message is ready', send: 'Send on WhatsApp', need: 'Pick your dates first', book: 'Book on', ask: 'A question first? Send it on WhatsApp:', gathern: 'Gathern', airbnb: 'Airbnb', hi: 'Hello, I would like to ask if Kanaf is available.', in: 'Arrival', out: 'Departure', count: 'Guests', nameL: 'Name', noteL: 'Note', any: 'Dates: not decided yet', cal: 'Booking calendar', fits: n => 'Sleeps up to ' + n }
   };
   const loc = l => l === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn';
   const hij = l => (l === 'en' ? 'en' : 'ar-SA') + '-u-ca-islamic-umalqura-nu-latn';
@@ -37,7 +37,7 @@
     const s = Object.assign({ in: '', out: '', guests: 2, name: '', note: '' }, store.get());
     if (parse(s.in) && parse(s.in) < today()) s.in = s.out = '';
     let view = parse(s.in); if (!view) { view = today(); view.setDate(view.getDate() + 3); } view = new Date(view.getFullYear(), view.getMonth(), 1); let hover = null;
-    const max = C.maxGuests || 10;
+    const cap = parseInt(C.maxGuests, 10) || 0, max = cap || 10; s.guests = Math.min(s.guests, max);
     el.classList.add('bk');
     const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
@@ -65,7 +65,7 @@
       const form = h('div', 'bk-form');
       const g = h('div', 'bk-field bk-guests'); const gl = h('span', 'bk-label', t.guests), st = h('div', 'bk-step');
       const mk = (d, lab, sign) => { const b = h('button', '', sign); b.type = 'button'; b.setAttribute('aria-label', lab); b.onclick = () => { s.guests = Math.max(1, Math.min(max, s.guests + d)); save(); }; return b; };
-      gOut = h('output'); gOut.setAttribute('aria-live', 'polite'); st.append(mk(-1, t.less, '−'), gOut, mk(1, t.more, '+')); g.append(gl, st);
+      gOut = h('output'); gOut.setAttribute('aria-live', 'polite'); st.append(mk(-1, t.less, '−'), gOut, mk(1, t.more, '+')); g.append(gl, st); if (cap) g.append(h('small', 'bk-cap', t.fits(people(cap, L))));
       const inp = (id, lab, ph, tag) => { const w = h('label', 'bk-field'); w.htmlFor = id; const i = h(tag); i.id = id; i.placeholder = ph; i.autocomplete = tag === 'input' ? 'name' : 'off'; if (tag === 'textarea') i.rows = 2; w.append(h('span', 'bk-label', lab), i); return [w, i]; };
       const [nw, ni] = inp('kanaf-name', t.name, t.namePh, 'input'), [mw, mi] = inp('kanaf-note', t.note, t.notePh, 'textarea'); nIn = ni; nNote = mi; ni.value = s.name; mi.value = s.note; ni.maxLength = 60; mi.maxLength = 300;
       ni.oninput = () => { s.name = ni.value; save(true); }; mi.oninput = () => { s.note = mi.value; save(true); }; form.append(g, nw, mw);
