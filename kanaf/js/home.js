@@ -51,7 +51,7 @@
       ['الأسرّة', 'سرير مزدوج وسريران مفردان', 'Beds', 'One double, two singles'],
       has(C.bathrooms) && ['دورات المياه', String(C.bathrooms), 'Bathrooms', String(C.bathrooms)],
       ['الاستحمام', 'حوض قائم داخل الغرفة الرئيسية', 'Bathtub', 'Freestanding, inside the main bedroom'],
-      ['الجلوس', 'كنبة بثلاثة مقاعد وكنبة بمقعدين', 'Seating', 'A three-seat and a two-seat sofa'],
+      ['الجلوس', 'كنبة بثلاثة مقاعد وكنبة بمقعدين', 'Seating', 'One sofa for three, one for two'],
       ['السفرة', 'طاولة وأربعة كراسي', 'Dining', 'A table and four chairs'],
       ['التكييف', 'سبليت في الصالة وغرفتي النوم', 'Cooling', 'Split units in the living room and both bedrooms'],
       ['التلفزيون', 'مثبت داخل الجدار', 'Television', 'Set into the wall'],
