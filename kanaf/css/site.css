@@ -22,7 +22,7 @@ section,footer{position:relative;z-index:1}#rooms,#house,#book{scroll-margin-top
 #bar>nav a::after{content:"";position:absolute;inset:auto 0 6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--e)}#bar>nav a:hover::after{transform:scaleX(1)}
 #lang{background:none;border:0;cursor:pointer;font-weight:600;min-width:44px;min-height:44px}
 .cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:12px;white-space:nowrap;transition:transform .3s var(--e)}.cta:hover{transform:translateY(-2px)}
-.at-hero.night #bar{color:#fff}.at-hero.night .cta{background:#fff;color:var(--ink)}
+.at-hero.night #bar{color:#fff}.at-hero.night.shut:not(:has(#hero.drag)) #bar{color:var(--ink)}.at-hero.night .cta{background:#fff;color:var(--ink)}
 body:not(.at-hero):not(.at-dark):not(.at-end) #bar{background:var(--plaster);padding-block:9px;color:var(--ink);box-shadow:0 1px 0 rgba(35,21,31,.10)}
 /* لون القسم نفسه يتدرج تحت الشريط، فالنص والصور تختفي قبل ما توصل للشعار */
 #bar::before{content:"";position:absolute;inset:0 0 -9px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(var(--bar,#120d18) 58%,transparent)}.at-dark:not(.at-hero) #bar::before{opacity:1}
