@@ -50,7 +50,7 @@
   const S = window.Stage ? Stage(cv, { room: 'images/living-off.webp', maps: 'images/living-maps.webp', logo: KANAF_LOGO }) : null;
   /* متصفح بدون WebGL: نفس المفاتيح تبدّل بين صور جاهزة */
   function flat() {
-    if (flat.on) return; flat.on = 1; root.classList.add('no-stage'); body.classList.add('open', 'night'); body.classList.remove('shut'); const bs = $$('.plate [data-l]'), sun = $('#sun');
+    if (flat.on) return; flat.on = 1; if (S) S.stop(); const pic = document.createElement('div'); pic.id = 'stage'; cv.replaceWith(pic); root.classList.add('no-stage'); body.classList.add('open', 'night'); body.classList.remove('shut'); const bs = $$('.plate [data-l]'), sun = $('#sun');
     const show = () => { const day = sun.getAttribute('aria-pressed') === 'true', lit = bs.some(b => b.getAttribute('aria-pressed') === 'true'); root.classList.toggle('lit', !day && lit); root.classList.toggle('dim', !day && !lit); body.classList.toggle('night', !day); title(!day); };
     [...bs, sun].forEach(b => { b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); show(); }; }); bs.forEach(b => b.setAttribute('aria-pressed', 'true')); sun.setAttribute('aria-pressed', 'false'); show();
   }
@@ -59,7 +59,7 @@
   let open = false, OPEN = .56, scene = 'hero', timers = [];
   const LAMP = [431 / 1200, 487 / 1600];
   function layout() {
-    if (!S) return; const W = cv.clientWidth, H = hero.clientHeight, F = cv.clientHeight, m = phone(), en = S.mirror;
+    if (!S || flat.on) return; const W = cv.clientWidth, H = hero.clientHeight, F = cv.clientHeight, m = phone(), en = S.mirror;
     OPEN = m ? .90 : .56; S.folds = m ? 9 : Math.round(clamp(W / 70, 14, 26));
     if (m) { S.box = [0, 0, W, Math.max(H * .70, H - 300)]; S.focus = [.45, .47]; S.fade = 1; } else { const w = W * .60; S.box = [en ? W - w : 0, 0, w, H]; S.focus = [.42, .43]; S.fade = 0; }
     S.resize(W, F); S.target = scene === 'end' ? S.target : open ? OPEN : 0; if (!S.running && S.ready) S.settle();
@@ -145,7 +145,7 @@
     const inHero = y < hero.offsetHeight - 70, inEnd = er.top < vh; body.classList.toggle('at-hero', inHero);
     body.classList.toggle('at-dark', (tr.top <= 40 && tr.bottom > 40) || (lr.top <= 40 && lr.bottom > 40) || (mr.top <= 40 && mr.top > -mr.height * .30)); body.classList.toggle('at-end', er.top < vh * .55);
     if (tr.top < vh && tr.bottom > 0) tourAt(vh); glowNear(lr.top < vh * 1.05 && lr.bottom > -40);
-    if (!S || !S.ready) return;
+    if (!S || !S.ready || flat.on) return;
     if (inEnd) {
       if (scene !== 'end') { scene = 'end'; S.box = [0, 0, S.W, Math.max(cv.clientHeight, S.W * .62)]; S.focus = [.44, .36]; S.fade = 0; S.parT = [0, 0]; }
       const q = clamp((vh - er.top) / (er.height * .60), 0, 1); S.target = (1 - ss(.18, .92, q)) * .97; S.wordT = q > .75 ? 1 : 0; S.nightT = 1 - .15 * (1 - q); S.lightT = [1, 1, 1]; $('.end-in').classList.toggle('show', q > .90); S.start();

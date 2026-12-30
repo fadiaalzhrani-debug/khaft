@@ -11,7 +11,7 @@ section,footer{position:relative;z-index:1}#rooms,#house,#book{scroll-margin-top
 
 #stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;background:repeating-linear-gradient(90deg,#7c6860 0 1.200vw,#c9b5a2 2.400vw,#7c6860 3.600vw)}
 .no-stage #stage{background:#221722 url(../images/living.webp) center 47%/cover}.no-stage.lit #stage{background-image:url(../images/living-night.webp)}.no-stage.dim #stage{background-image:url(../images/living-off.webp);filter:brightness(.34) saturate(.7)}
-.no-stage #wand,.no-stage #cord,.no-stage #pull{display:none}.no-stage #hero{cursor:auto}.no-stage .end-in{opacity:1;pointer-events:auto}.no-stage #end{height:100vh}
+.no-stage #wand,.no-stage #cord,.no-stage #pull{display:none}.no-stage #hero{cursor:auto}.no-stage .end-in{opacity:1;pointer-events:auto}.no-stage #end{height:100vh}.no-stage .bye{color:#fff}
 .no-stage #hero::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:44%;background:linear-gradient(180deg,rgba(255,236,206,.25),transparent 60%),repeating-linear-gradient(90deg,#a8917f 0,#d3c1af 1vw,#dccbb9 1.500vw,#a8917f 2.600vw);box-shadow:0 0 50px 12px rgba(20,8,14,.5)}
 
 /* الشريط العلوي */
