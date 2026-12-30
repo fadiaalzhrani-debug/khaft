@@ -113,7 +113,7 @@ void main(){
       put(2, c);
     }
     S.resize = function (W, H) {
-      const dpr = Math.min(window.devicePixelRatio || 1, W * H > 1.6e6 ? 1.25 : W < 700 ? 2 : 1.6);
+      const dpr = Math.min(window.devicePixelRatio || 1, W * H > 1.6e6 ? 1.25 : W < 700 ? 2 : 1.6) * (S.q || 1);
       const same = S.W === W && S.H === H && S.dpr === dpr; S.W = W; S.H = H; S.dpr = dpr;
       if (!same) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); word(); }
     };
@@ -129,7 +129,7 @@ void main(){
       const cx = Math.max(sx / 2, Math.min(1 - sx / 2, S.focus[0] + S.par[0])), cy = Math.max(sy / 2, Math.min(1 - sy / 2, S.focus[1] + S.par[1]));
       return [bx + ((u - cx) / sx + .5) * bw, by + ((v - cy) / sy + .5) * bh];
     };
-    let last = 0, T = 0;
+    let last = 0, T = 0; const pace = window.Pace && Pace(q => { S.q = q; S.resize(S.W, S.H); });
     function step(dt) {
       const k = S.grab ? 190 : 34, c = S.grab ? 24 : 9.2;                 // زنبرك علوي، والسفلي يلحقه
       S.v += ((S.target - S.edge) * k - S.v * c) * dt; S.edge += S.v * dt;
@@ -154,7 +154,7 @@ void main(){
     }
     function loop(now) {
       if (!S.running) return; requestAnimationFrame(loop);
-      let dt = Math.min((now - last) / 1000 || .016, .05); last = now; T += dt;
+      if (pace) pace(now - last); let dt = Math.min((now - last) / 1000 || .016, .05); last = now; T += dt;
       for (let n = 0; n < 2; n++) step(dt / 2);
       draw(T); if (S.onframe) S.onframe(S, dt);
     }

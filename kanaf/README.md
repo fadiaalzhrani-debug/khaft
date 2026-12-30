@@ -31,6 +31,7 @@
 - `js/booking.js` و`css/booking.css`: التقويم ورسالة الواتساب.
 - `js/models.js`: معرض النماذج. صوره `images/m-*.webp`.
 - `js/stage.js` و`js/glow.js`: الستارة والإضاءة (WebGL). لو المتصفح ما يدعمها تظهر الصور عادية.
+- `js/pace.js`: يخفف دقة الستارة والمجسّم على الجهاز البطيء.
 - `js/mujassam.min.js`: مبني من `src/mujassam.js` مع مكتبة three.js 0.188.0 (رخصة MIT). إعادة البناء:
 
 ```bash
