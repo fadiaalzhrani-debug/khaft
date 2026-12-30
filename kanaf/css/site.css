@@ -9,7 +9,8 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 .skip{position:fixed;inset-inline-start:12px;top:-80px;background:#fff;color:var(--ink);padding:12px 18px;z-index:99;border-radius:8px}.skip:focus{top:12px}
 section,footer{position:relative;z-index:1}#rooms,#house,#book{scroll-margin-top:62px}
 
-#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;background:repeating-linear-gradient(90deg,#7c6860 0 1.200vw,#c9b5a2 2.400vw,#7c6860 3.600vw)}
+/* #cloth قماش مرسوم بالـCSS يظهر فورًا، والستارة الحقيقية تطلع فوقه أول ما تجهز صورها */
+#stage,#cloth{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}#cloth{background:linear-gradient(180deg,rgba(255,226,180,.20),rgba(34,16,28,.34)),repeating-linear-gradient(90deg,#7c6860 0,#c9b5a2 1.800vw,#7c6860 3.600vw)}#stage{opacity:0;transition:opacity .6s}#stage.on,.no-stage #stage{opacity:1}
 .no-stage #stage{background:#221722 url(../images/living.webp) center 47%/cover}.no-stage.lit #stage{background-image:url(../images/living-night.webp)}.no-stage.dim #stage{background-image:url(../images/living-off.webp);filter:brightness(.34) saturate(.7)}
 .no-stage #wand,.no-stage #cord,.no-stage #pull{display:none}.no-stage #hero{cursor:auto}.no-stage .end-in{opacity:1;pointer-events:auto}.no-stage #end{height:100vh}.no-stage .bye{color:#fff}
 .no-stage #hero::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:44%;background:linear-gradient(180deg,rgba(255,236,206,.25),transparent 60%),repeating-linear-gradient(90deg,#a8917f 0,#d3c1af 1vw,#dccbb9 1.500vw,#a8917f 2.600vw);box-shadow:0 0 50px 12px rgba(20,8,14,.5)}

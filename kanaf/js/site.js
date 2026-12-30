@@ -35,7 +35,7 @@
     lang = l; const en = l === 'en'; root.lang = l; root.dir = en ? 'ltr' : 'rtl';
     $$('[data-en]').forEach(e => { e.innerHTML = en ? e.dataset.en : e.dataset.ar; }); $$('[data-en-label]').forEach(e => e.setAttribute('aria-label', en ? e.dataset.enLabel : e.dataset.arLabel)); $$('[data-en-alt]').forEach(e => { e.alt = en ? e.dataset.enAlt : e.dataset.arAlt; });
     $$('button', folds).forEach((b, i) => { const n = PH[i][en ? 4 : 3]; $('span', b).textContent = n; $('img', b).alt = n; });
-    const lb = $('#lang'); lb.textContent = en ? 'عربي' : 'EN'; lb.lang = en ? 'ar' : 'en'; lb.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+    const lb = $('#lang'); lb.textContent = en ? 'عربي' : 'EN'; lb.lang = en ? 'ar' : 'en'; lb.setAttribute('aria-label', en ? 'عربي: التبديل إلى العربية' : 'EN: Switch to English');
     document.title = en ? 'Kanaf | A chalet lit to your mood' : 'كنف | شاليه بإضاءة على مزاجك';
     const city = en ? (C.cityEn || C.city) : C.city; legal.textContent = [en ? 'Kanaf' : 'كنف', city, C.licence && (en ? 'Licence no. ' : 'رقم الترخيص ') + C.licence].filter(Boolean).join(en ? ' · ' : ' · ');
     links.textContent = ''; [['mapUrl', 'الموقع على الخريطة', 'Map'], ['gathern', 'جاذر إن', 'Gathern'], ['airbnb', 'Airbnb', 'Airbnb'], ['instagram', 'إنستقرام', 'Instagram']].forEach(([k, a, e]) => { if (/^https:\/\//.test(C[k] || '')) { const x = document.createElement('a'); x.href = C[k]; x.target = '_blank'; x.rel = 'noopener'; x.textContent = en ? e : a; links.append(x); } });
@@ -117,7 +117,8 @@
       const vis = open && (s.mirror ? lx2 > ex + 26 : lx2 < ex - 26); cord.style.opacity = vis ? '' : 0; pull.style.visibility = vis ? '' : 'hidden';
     };
     body.classList.add('shut'); setNight(true); layout();
-    S.load.then(() => { layout(); if (still) { openIt(); S.settle(); } S.start(); timers.push(setTimeout(() => { if (!open && !S.grab && scrollY < 40) openIt(); }, still ? 0 : 3600)); }).catch(flat);
+    /* تنفتح لحالها: على النت السريع بعد 3 ثواني من فتح الصفحة، وعلى البطيء بعد ثانية ونصف من ظهور الستارة */
+    S.load.then(() => { layout(); if (still) { openIt(); S.settle(); } S.start(); cv.classList.add('on'); setTimeout(() => { const c = $('#cloth'); if (c) c.remove(); }, 900); timers.push(setTimeout(() => { if (!open && !S.grab && scrollY < 40) openIt(); }, still ? 0 : Math.max(1500, 3000 - performance.now()))); }).catch(flat);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); onScroll(); }, 120); });
   } else flat();
 
