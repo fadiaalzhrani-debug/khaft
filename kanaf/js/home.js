@@ -23,6 +23,10 @@
     s.append(u);
     return s;
   };
+  // احتياط لو السطر اللي يشغّل الخطوط في رأس الصفحة انمنع
+  const fonts = $('#fonts'),
+    fontsOn = () => (fonts.media = 'all');
+  if (fonts && fonts.media !== 'all') fonts.sheet ? fontsOn() : fonts.addEventListener('load', fontsOn);
   let L = 'ar';
   const i = () => (L === 'en' ? 1 : 0),
     tr = p => p[i()];
@@ -391,19 +395,55 @@
       if (k < 1) run = requestAnimationFrame(f);
     })(t0);
   }
-  // اللافتة تنقلب للجهة الثانية لو كانت بتطلع برا الإطار
-  const place = b => {
-    const g = stage.getBoundingClientRect(),
-      r = $('span', b).getBoundingClientRect();
-    if (!r.width) return;
-    if (r.right > g.right - 4) b.classList.add('end');
-    else if (r.left < g.left + 4) b.classList.remove('end');
+  // اللافتات ما تغطي بعضها ولا مقبض السحب: نجرب الجهتين لكل لافتة ونختار أقل عدد يختفي، واللي يختفي يصير نقطة تفتح باللمس
+  const inside = r => {
+    const g = stage.getBoundingClientRect();
+    return !r.width || (r.left >= g.left + 4 && r.right <= g.right - 4);
   };
+  const keepIn = b => {
+    const ok = () => inside($('span', b).getBoundingClientRect());
+    if (!ok() && (b.classList.toggle('end'), !ok())) b.classList.toggle('end');
+  };
+  const hit = (a, b) => a.left < b.right + 5 && a.right > b.left - 5 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
+  function settle() {
+    const all = $$('.pin', pins),
+      turnAll = end => {
+        all.forEach(b => b.classList.toggle('end', end));
+        return all.map(b => $('span', b).getBoundingClientRect());
+      };
+    all.forEach(b => b.classList.remove('dot'));
+    const right = turnAll(false),
+      left = turnAll(true);
+    if (phone.matches) {
+      all.forEach(b => b.classList.toggle('end', b.side));
+      return all.forEach(keepIn);
+    }
+    const g = stage.getBoundingClientRect(),
+      h = $('i', cut).getBoundingClientRect(),
+      x = g.left + g.width * 0.34,
+      fixed = all.map(b => $('i', b).getBoundingClientRect());
+    fixed.push({ left: x - h.width / 2, right: x + h.width / 2, top: h.top, bottom: h.bottom });
+    const picks = all.map((b, n) => {
+      const both = [b.side, !b.side].map((end, cost) => ({ end, cost, r: (end ? left : right)[n] })).filter(o => inside(o.r));
+      return [...both.filter(o => !fixed.some((q, m) => m !== n && hit(o.r, q))), { end: (both[0] || { end: b.side }).end, cost: 100 }];
+    });
+    let best = { cost: 1e4 };
+    (function walk(n, got, cost) {
+      if (cost >= best.cost) return;
+      if (n === all.length) return (best = { cost, got });
+      picks[n].forEach(o => (o.r && got.some(q => q.r && hit(o.r, q.r))) || walk(n + 1, [...got, o], cost + o.cost));
+    })(0, [], 0);
+    all.forEach((b, n) => {
+      b.classList.toggle('end', best.got[n].end);
+      b.classList.toggle('dot', !best.got[n].r);
+    });
+  }
   function drawPins() {
     pins.textContent = '';
     SHOTS[shot].pins.forEach(([x, y, a, e]) => {
-      const b = el('button', 'pin' + (x > 60 ? ' end' : ''));
+      const b = el('button', 'pin');
       b.type = 'button';
+      b.side = x > 60;
       b.style.left = x + '%';
       b.style.top = y + '%';
       b.append(el('i'), el('span', '', L === 'en' ? e : a));
@@ -411,20 +451,21 @@
         const on = b.classList.contains('on');
         $$('.pin', pins).forEach(q => q.classList.remove('on'));
         if (!on) b.classList.add('on');
-        place(b);
+        keepIn(b);
       };
       pins.append(b);
-      place(b);
     });
+    settle();
   }
-  addEventListener('resize', () => $$('.pin', pins).forEach(place));
+  addEventListener('resize', settle);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', settle);
   let turn = 0;
   const about = $('#about');
   function look(k, slow) {
     shot = k;
     const s = SHOTS[k],
       id = ++turn;
-    stage.classList.add('swap');
+    if (!slow) stage.classList.add('swap');
     cancelAnimationFrame(run);
     const a = new Image(),
       b = new Image();
@@ -549,16 +590,18 @@
       setX(X + s);
     }
   });
-  let seen = false;
+  // الرسم موجود في الإطار من البداية، والصورة تنسحب عليه أول ما يوصل الزائر للقسم
+  box.style.setProperty('--r', SHOTS[shot].r);
+  box.style.setProperty('--py', SHOTS[shot].sy || SHOTS[shot].y);
+  sLn.src = img(shot + '-l');
+  setX(100);
   const first = new IntersectionObserver(
     q => {
-      if (q[0].isIntersecting && !seen) {
-        seen = true;
-        first.disconnect();
-        look(shot, true);
-      }
+      if (!q.some(e => e.isIntersecting)) return;
+      first.disconnect();
+      look(shot, true);
     },
-    { rootMargin: '0px 0px -25% 0px' },
+    { threshold: 0.35 },
   );
 
   /* ---------- السؤال عن التوفر ---------- */
@@ -971,7 +1014,7 @@
     { rootMargin: '-40% 0px -55% 0px' },
   );
   $$('main>section').forEach(s => spy.observe(s));
-  new IntersectionObserver(q => dock.classList.toggle('off', q[0].isIntersecting)).observe(card);
+  new IntersectionObserver(q => dock.classList.toggle('off', q[0].isIntersecting || q[0].boundingClientRect.top < 0)).observe(card);
   addEventListener('scroll', () => $('#bar').classList.toggle('line', scrollY > 8), { passive: true });
   /* زر الأعلى يظهر بعد ما يختفي شريط السؤال، عشان ما يتكرر الزر نفسه مرتين */
   new IntersectionObserver(q => $('#bar .btn').classList.toggle('rest', q[0].isIntersecting)).observe(ask);

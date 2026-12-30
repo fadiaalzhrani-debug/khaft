@@ -481,8 +481,17 @@ h2 {
 }
 .explore {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(32px, 5vw, 88px);
+  grid-template: "top stage" auto "tabs stage" 1fr / minmax(0, 1fr) auto;
+  column-gap: clamp(32px, 5vw, 88px);
+}
+.explore .top {
+  grid-area: top;
+}
+#tabs {
+  grid-area: tabs;
+}
+#stage {
+  grid-area: stage;
 }
 #about {
   display: none;
@@ -692,6 +701,22 @@ h2 {
 .pin.end span {
   margin-left: 0;
   margin-right: 8px;
+}
+/* لافتة ما لها مكان: نقطة تفتح بالمرور أو باللمس */
+.pin.dot span {
+  display: none;
+}
+.pin.dot::before {
+  content: "";
+  position: absolute;
+  inset: -7px -19px;
+}
+.pin.dot:is(:hover, :focus-visible, .on) {
+  z-index: 6;
+}
+.pin.dot:is(:hover, :focus-visible, .on) span {
+  display: block;
+  position: relative;
 }
 
 #sheet {
@@ -1181,7 +1206,7 @@ footer nav a:hover {
     width: auto;
   }
   .explore {
-    gap: 32px;
+    column-gap: 32px;
   }
   #stage {
     height: auto;
@@ -1277,9 +1302,6 @@ footer nav a:hover {
   :root {
     --g: 18px;
   }
-  footer {
-    padding-bottom: 118px;
-  }
   #bar {
     height: 62px;
   }
@@ -1331,11 +1353,18 @@ footer nav a:hover {
     font-size: 16px;
   }
   .explore {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template: "top" auto "tabs" auto "stage" auto "about" auto / minmax(0, 1fr);
+  }
+  .explore .top {
+    margin-bottom: 18px;
+  }
+  #stage {
+    margin-top: 16px;
   }
   #about {
+    grid-area: about;
     display: block;
+    margin-top: 16px;
   }
   #tabs {
     position: relative;

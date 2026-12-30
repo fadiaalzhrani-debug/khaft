@@ -16,8 +16,11 @@
 <meta property="og:image" content="https://khafet.com/kanaf/images/og-kanaf.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link id="fonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script>document.getElementById('fonts').onload = function () { this.media = 'all'; };</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="css/home.css">
 <link rel="preload" as="image" href="images/photos/living-l.webp" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="images/photos/living-s.webp 640w, images/photos/living.webp 1150w" imagesizes="(max-width:900px) 82vw, 640px">
@@ -67,8 +70,8 @@
   </section>
 
   <section id="rooms">
-    <div class="top"><h2 data-en="Rooms">الغرف</h2><p data-en="Drag the line between the drawing of the room and its photo.">اسحب الخط بين رسم الغرفة وصورتها.</p></div>
     <div class="explore">
+      <div class="top"><h2 data-en="Rooms">الغرف</h2><p data-en="Drag the line between the drawing of the room and its photo.">اسحب الخط بين رسم الغرفة وصورتها.</p></div>
       <div id="tabs" role="tablist" aria-label="اختر الغرفة" data-en-label="Choose a room"></div>
       <div id="stage"><div class="fit"><img class="ln" alt=""><img class="ph" alt=""><i class="edge"></i><div id="pins"></div></div><div id="cut" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-label="بين الرسم والصورة" data-en-label="Between drawing and photo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div></div>
       <div id="about"></div>
