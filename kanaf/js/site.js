@@ -48,7 +48,14 @@
   /* ---------- المسرح ---------- */
   const hero = $('#hero'), wand = $('#wand'), cord = $('#cord'), pull = $('#pull'), end = $('#end'), cv = $('#stage');
   const S = window.Stage ? Stage(cv, { room: 'images/living-off.webp', maps: 'images/living-maps.webp', logo: KANAF_LOGO }) : null;
-  if (!S) root.classList.add('no-stage');
+  /* متصفح بدون WebGL: نفس المفاتيح تبدّل بين صور جاهزة */
+  function flat() {
+    if (flat.on) return; flat.on = 1; root.classList.add('no-stage'); body.classList.add('open', 'night'); body.classList.remove('shut'); const bs = $$('.plate [data-l]'), sun = $('#sun');
+    const show = () => { const day = sun.getAttribute('aria-pressed') === 'true', lit = bs.some(b => b.getAttribute('aria-pressed') === 'true'); root.classList.toggle('lit', !day && lit); root.classList.toggle('dim', !day && !lit); body.classList.toggle('night', !day); title(!day); };
+    [...bs, sun].forEach(b => { b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); show(); }; }); bs.forEach(b => b.setAttribute('aria-pressed', 'true')); sun.setAttribute('aria-pressed', 'false'); show();
+  }
+  const title = n => { const h = $('h1', hero); h.dataset.ar = n ? 'الليلة في كنف' : 'اليوم في كنف'; h.dataset.en = n ? 'Tonight, in Kanaf' : 'Today, in Kanaf'; h.textContent = lang === 'en' ? h.dataset.en : h.dataset.ar; };
+  cv.addEventListener('webglcontextlost', flat);
   let open = false, OPEN = .56, scene = 'hero', timers = [];
   const LAMP = [431 / 1200, 487 / 1600];
   function layout() {
@@ -58,7 +65,7 @@
     S.resize(W, F); S.target = scene === 'end' ? S.target : open ? OPEN : 0; if (!S.running && S.ready) S.settle();
   }
   const setLights = (a, b, c) => { S.lightT = [a, b, c]; $$('.plate [data-l]').forEach((e, i) => e.setAttribute('aria-pressed', String(!!S.lightT[i]))); };
-  const setNight = n => { S.nightT = n ? 1 : 0; S.setBg(n ? NIGHT : DAYBG); body.classList.toggle('night', n); $('#sun').setAttribute('aria-pressed', String(!n)); $('meta[name=theme-color]').content = n ? NIGHT : DAYBG; };
+  const setNight = n => { title(n); S.nightT = n ? 1 : 0; S.setBg(n ? NIGHT : DAYBG); body.classList.toggle('night', n); $('#sun').setAttribute('aria-pressed', String(!n)); $('meta[name=theme-color]').content = n ? NIGHT : DAYBG; };
   function openIt(first) {
     if (open || !S) return; open = true; S.target = OPEN; S.wordT = 0; body.classList.add('open'); body.classList.remove('shut'); timers.forEach(clearTimeout);
     if (first !== false) timers = [[350, 1, 0, 0], [900, 1, 1, 0], [1500, 1, 1, 1]].map(([t, ...l]) => setTimeout(() => setLights(...l), still ? 0 : t));
@@ -110,9 +117,9 @@
       const vis = open && (s.mirror ? lx2 > ex + 26 : lx2 < ex - 26); cord.style.opacity = vis ? '' : 0; pull.style.visibility = vis ? '' : 'hidden';
     };
     body.classList.add('shut'); setNight(true); layout();
-    S.load.then(() => { layout(); if (still) { openIt(); S.settle(); } S.start(); timers.push(setTimeout(() => { if (!open && !S.grab && scrollY < 40) openIt(); }, still ? 0 : 3600)); }).catch(() => { root.classList.add('no-stage'); body.classList.add('open'); });
+    S.load.then(() => { layout(); if (still) { openIt(); S.settle(); } S.start(); timers.push(setTimeout(() => { if (!open && !S.grab && scrollY < 40) openIt(); }, still ? 0 : 3600)); }).catch(flat);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); onScroll(); }, 120); });
-  } else body.classList.add('open');
+  } else flat();
 
   /* ---------- الجولة ---------- */
   const tour = $('#tour'), figs = $$('.frames figure', tour), arts = $$('.says article', tour), marks = $$('.marks img', tour), moon = $('#moon');

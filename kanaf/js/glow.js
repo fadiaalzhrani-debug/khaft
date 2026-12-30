@@ -38,7 +38,7 @@ void main(){
     G.resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (w === W && h === H) return; W = w; H = h; d = Math.min(devicePixelRatio || 1, w * h > 1.5e6 ? 1.2 : w < 700 ? 2 : 1.5); canvas.width = w * d; canvas.height = h * d; gl.viewport(0, 0, canvas.width, canvas.height); };
     const draw = () => { gl.uniform2f(U.r, canvas.width, canvas.height); gl.uniform2f(U.f, .5, W > H ? .30 : .5); gl.uniform2f(U.p, G.p[0] * canvas.width, G.p[1] * canvas.height); gl.uniform1f(U.t, T); gl.uniform1f(U.o, 1); gl.uniform1f(U.R, Math.min(canvas.width, canvas.height) * (W > H ? .62 : .80)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const loop = now => { if (!G.running) return; requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000 || .016, .05); last = now; if (!G.still) T += dt;
-      if (!G.touched) G.q = G.still ? [.62, .45] : [.60 + .25 * Math.sin(T * .55), .46 + .16 * Math.sin(T * .83 + 1)];
+      if (!G.touched) G.q = W < 700 ? (G.still ? [.60, .25] : [.56 + .26 * Math.sin(T * .55), .25 + .10 * Math.sin(T * .83 + 1)]) : G.still ? [.62, .45] : [.60 + .25 * Math.sin(T * .55), .46 + .16 * Math.sin(T * .83 + 1)];
       for (const i of [0, 1]) G.p[i] += (G.q[i] - G.p[i]) * (1 - Math.exp(-dt * 7)); if (G.ready) draw(); };
     G.start = () => { if (!G.running) { G.running = true; last = performance.now(); requestAnimationFrame(loop); } }; G.stop = () => { G.running = false; };
     host.addEventListener('pointermove', e => { const b = canvas.getBoundingClientRect(); G.touched = true; G.q = [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; });

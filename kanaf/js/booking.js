@@ -4,8 +4,8 @@
   'use strict';
   const C = window.KANAF || {}, DAY = 864e5, KEY = 'kanaf-draft';
   const T = {
-    ar: { pickIn: 'اختر يوم الوصول', pickOut: 'والآن يوم المغادرة', clear: 'امسح التواريخ', prev: 'الشهر السابق', next: 'الشهر التالي', guests: 'عدد الأشخاص', less: 'أقل', more: 'أكثر', name: 'الاسم', namePh: 'اكتب اسمك', note: 'ملاحظة', notePh: 'مناسبة، وقت الوصول، أي طلب', msg: 'رسالتك جاهزة', send: 'أرسلها على واتساب', need: 'اختر التواريخ أولًا', or: 'أو احجز من', gathern: 'جاذر إن', airbnb: 'Airbnb', hi: 'السلام عليكم، ودي أسأل عن توفر كنف.', in: 'الوصول', out: 'المغادرة', count: 'العدد', nameL: 'الاسم', noteL: 'ملاحظة', any: 'التواريخ: لم تتحدد بعد', cal: 'تقويم الحجز' },
-    en: { pickIn: 'Pick your arrival day', pickOut: 'Now your departure day', clear: 'Clear dates', prev: 'Previous month', next: 'Next month', guests: 'Guests', less: 'Fewer', more: 'More', name: 'Name', namePh: 'Your name', note: 'Note', notePh: 'Occasion, arrival time, any request', msg: 'Your message is ready', send: 'Send on WhatsApp', need: 'Pick your dates first', or: 'Or book on', gathern: 'Gathern', airbnb: 'Airbnb', hi: 'Hello, I would like to ask if Kanaf is available.', in: 'Arrival', out: 'Departure', count: 'Guests', nameL: 'Name', noteL: 'Note', any: 'Dates: not decided yet', cal: 'Booking calendar' }
+    ar: { pickIn: 'اختر يوم الوصول', pickOut: 'والآن يوم المغادرة', clear: 'امسح التواريخ', prev: 'الشهر السابق', next: 'الشهر التالي', guests: 'عدد الأشخاص', less: 'أقل', more: 'أكثر', name: 'الاسم', namePh: 'اكتب اسمك', note: 'ملاحظة', notePh: 'مناسبة، وقت الوصول، أي طلب', msg: 'رسالتك جاهزة', send: 'أرسلها على واتساب', need: 'اختر التواريخ أولًا', book: 'احجز من', ask: 'عندك سؤال قبل؟ أرسله على واتساب:', gathern: 'جاذر إن', airbnb: 'Airbnb', hi: 'السلام عليكم، ودي أسأل عن توفر كنف.', in: 'الوصول', out: 'المغادرة', count: 'العدد', nameL: 'الاسم', noteL: 'ملاحظة', any: 'التواريخ: لم تتحدد بعد', cal: 'تقويم الحجز' },
+    en: { pickIn: 'Pick your arrival day', pickOut: 'Now your departure day', clear: 'Clear dates', prev: 'Previous month', next: 'Next month', guests: 'Guests', less: 'Fewer', more: 'More', name: 'Name', namePh: 'Your name', note: 'Note', notePh: 'Occasion, arrival time, any request', msg: 'Your message is ready', send: 'Send on WhatsApp', need: 'Pick your dates first', book: 'Book on', ask: 'A question first? Send it on WhatsApp:', gathern: 'Gathern', airbnb: 'Airbnb', hi: 'Hello, I would like to ask if Kanaf is available.', in: 'Arrival', out: 'Departure', count: 'Guests', nameL: 'Name', noteL: 'Note', any: 'Dates: not decided yet', cal: 'Booking calendar' }
   };
   const loc = l => l === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn';
   const hij = l => (l === 'en' ? 'en' : 'ar-SA') + '-u-ca-islamic-umalqura-nu-latn';
@@ -23,6 +23,14 @@
   }
   const store = { get() { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set(s) { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } } };
   const wa = text => 'https://wa.me/' + String(C.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+
+  /* الحجز النهائي من منصة مرخصة: يظهر الزر أول ما ينحط الرابط في config.js */
+  function platforms(L) {
+    const t = T[L || 'ar'], ok = ['gathern', 'airbnb'].filter(k => /^https:\/\//.test(C[k] || '')); if (!ok.length) return null;
+    const w = document.createElement('div'); w.className = 'bk-book';
+    ok.forEach(k => { const a = document.createElement('a'); a.href = C[k]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.book + ' ' + t[k]; w.append(a); });
+    const p = document.createElement('p'); p.textContent = t.ask; w.append(p); return w;
+  }
 
   function KanafBooking(el, opt) {
     let L = (opt && opt.lang) || 'ar', t = T[L];
@@ -65,7 +73,7 @@
       const side = h('div', 'bk-msg'); side.append(h('span', 'bk-label', t.msg)); bubble = h('div', 'bk-bubble'); bubble.setAttribute('aria-live', 'polite');
       send = h('a', 'bk-send'); send.target = '_blank'; send.rel = 'noopener'; send.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.300 18.100L4 28l6.100-1.600A12 12 0 1 0 16 4zm6.900 16.900c-.3.800-1.700 1.600-2.400 1.600-.600.100-1.400.100-2.300-.100-4-1.200-6.600-4.800-6.800-5.100-.200-.300-1.600-2.200-1.600-4.200s1-2.900 1.400-3.300c.400-.400.800-.5 1.100-.5h.8c.3 0 .6 0 .9.700l1.200 2.800c.100.200.2.500 0 .8l-.5.8-.6.600c-.2.200-.4.400-.200.800.2.400 1 1.700 2.200 2.700 1.500 1.300 2.700 1.700 3.100 1.900.4.200.6.200.8-.100l1.200-1.400c.3-.4.600-.3.900-.200l2.700 1.300c.4.200.7.300.8.500.100.100.100.900-.2 1.700z"/></svg>'; send.append(h('span', '', t.send));
       side.append(bubble, send);
-      if (C.gathern || C.airbnb) { const p = h('p', 'bk-or'); p.append(t.or + ' '); for (const k of ['gathern', 'airbnb']) if (/^https:\/\//.test(C[k] || '')) { const a = h('a', '', t[k]); a.href = C[k]; a.target = '_blank'; a.rel = 'noopener'; p.append(a); } side.append(p); }
+      const book = platforms(L); if (book) side.insertBefore(book, side.firstChild);
       el.append(cal, form, side); paint();
     }
     function paint() {
@@ -89,7 +97,13 @@
     }
     function save(light) { store.set(s); if (!light) marks(); sync(); }
     build();
+    /* إذا تحدّثت الصفحة وهي مفتوحة داخل عارض Claude، يرجع اللي كتبه الزائر مثل ما كان */
+    const hot = window.claude && window.claude.hot;
+    if (hot) {
+      const back = d => { d = d && d.booking; if (!d || typeof d !== 'object') return; for (const k of ['in', 'out', 'name', 'note']) if (typeof d[k] === 'string') s[k] = d[k]; if (d.guests >= 1 && d.guests <= max) s.guests = Math.round(d.guests); const a = parse(s.in); if (a && a < today()) s.in = s.out = ''; if (parse(s.in)) view = new Date(parse(s.in).getFullYear(), parse(s.in).getMonth(), 1); store.set(s); build(); };
+      try { if (hot.snapshot) hot.snapshot(() => ({ booking: Object.assign({}, s) })); if (hot.ready) hot.ready(back); else back(hot.data); } catch (e) { }
+    }
     return { lang(l) { L = l; build(); }, state: s, refresh: sync };
   }
-  window.KanafBooking = KanafBooking; window.kanafWa = wa;
+  window.KanafBooking = KanafBooking; window.kanafWa = wa; window.kanafPlatforms = platforms;
 })();

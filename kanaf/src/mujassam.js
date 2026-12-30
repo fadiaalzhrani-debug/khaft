@@ -97,7 +97,7 @@ export function Mujassam(canvas, opt) {
 
   /* الكاميرا */
   let dirty = 3, W = 1, Hh = 1, raf = 0, last = 0; const cur = { x: 0, y: .6, z: 0, r: 33, a: .74, e: .62, ox: 0, oy: 0 }, goal = { ...cur }, spin = { a: 0, e: 0, ga: 0, ge: 0 };
-  const place = () => { const a = cur.a + spin.a, e = cl(cur.e + spin.e, .14, 1.45); cam.position.set(cur.x + Math.sin(a) * Math.cos(e) * cur.r, cur.y + Math.sin(e) * cur.r, cur.z + Math.cos(a) * Math.cos(e) * cur.r); cam.lookAt(cur.x, cur.y, cur.z); cam.setViewOffset(W, Hh, cur.ox * W, cur.oy * Hh, W, Hh); cam.updateMatrixWorld(); };
+  const place = () => { const a = cur.a + spin.a, e = cl(cur.e + spin.e, .14, 1.45); cam.position.set(cur.x + Math.sin(a) * Math.cos(e) * cur.r, cur.y + Math.sin(e) * cur.r, cur.z + Math.cos(a) * Math.cos(e) * cur.r); cam.near = Math.max(1, cur.r - 17); cam.far = cur.r + 30; cam.lookAt(cur.x, cur.y, cur.z); cam.setViewOffset(W, Hh, cur.ox * W, cur.oy * Hh, W, Hh); cam.updateMatrixWorld(); };
   const v3 = new T.Vector3(), api = {
     resize(w, h) { W = w; Hh = h; const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt(3.4e6 / (w * h))); R.setPixelRatio(pr); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = 3; },
     go(o) { Object.assign(goal, o); }, jump(o) { Object.assign(goal, o); Object.assign(cur, goal); dirty = 3; }, time: setTime, get tod() { return tod; }, spin,
