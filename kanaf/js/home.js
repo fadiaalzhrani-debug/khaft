@@ -1,4 +1,4 @@
-/* صفحة كنف: حركة الواجهة والغرف، المواصفات، التوفر، ومعرض الصور */
+/* صفحة كنف: جدار الصور، المواصفات، الجولة في الغرف، التواريخ، والمعرض */
 (function () {
   'use strict';
   const C = window.KANAF || {},
@@ -6,151 +6,328 @@
     S = D.S,
     $ = (s, p) => (p || document).querySelector(s),
     $$ = (s, p) => [...(p || document).querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
-    img = k => 'images/photos/' + k + '.webp';
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const el = (t, c, x) => {
     const e = document.createElement(t);
     if (c) e.className = c;
     if (x != null) e.textContent = x;
     return e;
   };
-  // احتياط لو السطر اللي يشغّل الخطوط في رأس الصفحة انمنع
+  const icon = (n, c) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
+      u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#i-' + n);
+    s.setAttribute('aria-hidden', 'true');
+    if (c) s.setAttribute('class', c);
+    s.append(u);
+    return s;
+  };
   const fonts = $('#fonts'),
     fontsOn = () => (fonts.media = 'all');
   if (fonts && fonts.media !== 'all') fonts.sheet ? fontsOn() : fonts.addEventListener('load', fontsOn);
   let L = 'ar';
   const i = () => (L === 'en' ? 1 : 0),
-    tr = p => p[i()];
-
-  /* صور المعرض بالترتيب، ووصف كل صورة */
-  const SHOTS = {
-    living: ['الصالة: كنبتان وثلاث طاولات وستارة طويلة', 'Living room: two sofas, three tables and a long curtain'],
-    dining: ['السفرة: طاولة وأربعة كراسي تحت إنارة معلقة', 'Dining: a table and four chairs under a pendant lamp'],
-    tv: ['ركن التلفزيون: شاشة داخل جدار أبيض', 'TV corner: a screen set into a white wall'],
-    master2: ['الغرفة الرئيسية: سرير مزدوج والحوض جنب الستارة', 'Main bedroom: a double bed, with the bathtub by the curtain'],
-    master: ['الغرفة الرئيسية من الجهة الثانية', 'Main bedroom from the other side'],
-    tub: ['حوض الاستحمام بخلاط أرضي وإنارة من الخوص', 'Bathtub with a floor tap and a woven lamp'],
-    twin: ['غرفة السريرين: مرآة طويلة وستارة', 'Twin bedroom: a tall mirror and a curtain'],
-    single: ['سرير مفرد برأس منجّد ولوح خشب خلفه', 'Single bed with an upholstered headboard and a wood panel'],
-  };
-  const ALL = Object.keys(SHOTS);
-  const has = v => v !== undefined && v !== null && String(v).trim() !== '';
-  const hour = v =>
-      String(v)
-        .replace(/(\d)\s*ص$/, '$1 AM')
-        .replace(/(\d)\s*م$/, '$1 PM'),
+    tr = p => p[i()],
+    has = v => v !== undefined && v !== null && String(v).trim() !== '',
     list = v => (Array.isArray(v) ? v.filter(has) : []);
-  const sheet = () =>
-    [
-      ['نوع العقار', 'شاليه مفروش', 'Property', 'Furnished chalet'],
-      ['التأجير', 'يومي', 'Rental', 'Daily'],
-      has(C.priceFrom) && ['السعر', 'من ' + C.priceFrom + ' ريال لليلة', 'Price', 'From SAR ' + C.priceFrom + ' per night'],
-      has(C.area) && ['المساحة', C.area + ' متر مربع', 'Area', C.area + ' m²'],
-      has(C.maxGuests) && ['السعة', D.people(+C.maxGuests, 'ar'), 'Sleeps', D.people(+C.maxGuests, 'en')],
-      ['غرف النوم', 'غرفتان', 'Bedrooms', 'Two'],
-      ['الأسرّة', 'سرير مزدوج وسريران مفردان', 'Beds', 'One double, two singles'],
-      has(C.bathrooms) && ['دورات المياه', String(C.bathrooms), 'Bathrooms', String(C.bathrooms)],
-      ['الاستحمام', 'حوض قائم داخل الغرفة الرئيسية', 'Bathtub', 'Freestanding, inside the main bedroom'],
-      ['الجلوس', 'كنبة بثلاثة مقاعد وكنبة بمقعدين', 'Seating', 'One sofa for three, one for two'],
-      ['السفرة', 'طاولة وأربعة كراسي', 'Dining', 'A table and four chairs'],
-      ['التكييف', 'سبليت في الصالة وغرفتي النوم', 'Cooling', 'Split units in the living room and both bedrooms'],
-      ['التلفزيون', 'مثبت داخل الجدار', 'Television', 'Set into the wall'],
-      ['الإضاءة', 'مخفية على الجدران وإنارات معلقة', 'Lighting', 'Concealed wall lights and pendant lamps'],
-      ['الأرضية', 'بنقشة خشب متعرجة', 'Flooring', 'Chevron wood pattern'],
-      ['الستائر', 'من السقف إلى الأرض', 'Curtains', 'Ceiling to floor'],
-      has(C.checkIn) && ['الدخول', C.checkIn, 'Check-in', hour(C.checkIn)],
-      has(C.checkOut) && ['الخروج', C.checkOut, 'Check-out', hour(C.checkOut)],
-      list(C.amenities).length && [
-        'المرافق',
-        list(C.amenities).join('، '),
-        'Amenities',
-        (list(C.amenitiesEn).length ? list(C.amenitiesEn) : list(C.amenities)).join(', '),
-      ],
-      has(C.licence) && ['رقم الترخيص', C.licence, 'Licence no.', C.licence],
-    ].filter(Boolean);
 
-  /* ---------- الحركة: الاسم ينزل خلف الكنب مع التمرير، والكلمات تطلع من خلف الأثاث ---------- */
-  const hero = $('#hero'),
-    word = $('.word svg'),
-    cast = $('.cast'),
-    lifts = new Set();
-  let queued = 0;
-  const move = () => {
-    queued = 0;
-    const h = hero.offsetHeight,
-      v = innerHeight;
-    if (scrollY < h) {
-      const d = Math.max(0, scrollY) * 0.22;
-      word.style.transform = cast.style.transform = d ? 'translate3d(0,' + d.toFixed(1) + 'px,0)' : '';
-    }
-    lifts.forEach(e => {
-      const r = e.parentElement.getBoundingClientRect(),
-        p = Math.max(-0.5, Math.min(1, (r.top + r.height * 0.45 - v / 2) / (v * 0.6)));
-      e.style.transform = 'translate3d(0,' + (p * 2.6).toFixed(2) + '%,0)';
-    });
+  /* الصور: العرض الأصلي والارتفاع والمقاسات المتوفرة */
+  const PICS = window.KANAF_PICS,
+    src = (k, w) => 'images/rooms/' + k + '-' + w + '.webp',
+    set = (m, k, sizes) => {
+      const p = PICS[k];
+      m.srcset = p.s.map(w => src(k, w) + ' ' + w + 'w').join(', ');
+      m.sizes = sizes;
+      m.width = p.w;
+      m.height = p.h;
+      m.src = src(k, p.s[Math.min(1, p.s.length - 1)]);
+    };
+  const SHOTS = {
+    living: ['الصالة', 'Living room'],
+    dining: ['السفرة', 'Dining'],
+    tv: ['ركن التلفزيون', 'TV corner'],
+    bed: ['الغرفة الرئيسية', 'Main bedroom'],
+    master: ['الغرفة الرئيسية من الجهة الثانية', 'Main bedroom, the other side'],
+    tub: ['حوض الاستحمام', 'Bathtub'],
+    twin: ['غرفة السريرين', 'Twin bedroom'],
+    single: ['سرير مفرد', 'Single bed'],
   };
+  const ALL = Object.keys(SHOTS).filter(k => PICS[k]);
+
+  /* ---------- جدار الصور: الواجهة تصغر وتصير وسط باقي الغرف ---------- */
+  const hero = $('#hero'),
+    wall = $('.wall'),
+    say = $('.say'),
+    all = $('.all'),
+    front = $('.t0');
+  // باقي صور الجدار تنزل بعد صورة الواجهة، حتى تظهر الصالة أسرع شيء
+  const cover = $('img', front),
+    fill = () =>
+      $$('.wall img[data-p]').forEach(m => {
+        m.decoding = 'async';
+        set(m, m.dataset.p, '(min-aspect-ratio:1/1) 38vw, 70vw');
+      });
+  if (cover.complete) fill();
+  else ['load', 'error'].forEach(n => cover.addEventListener(n, fill, { once: true }));
+  $$('#dates img[data-p]').forEach(m => {
+    m.loading = 'lazy';
+    set(m, m.dataset.p, '100vw');
+  });
   if (!calm) {
-    const near = new IntersectionObserver(q => q.forEach(e => lifts[e.isIntersecting ? 'add' : 'delete']($('.lift', e.target))), {
-      rootMargin: '10% 0px',
-    });
-    $$('.pic').forEach(p => near.observe(p));
-    const ask = () => queued || (queued = requestAnimationFrame(move));
+    let q = 0;
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const move = () => {
+      q = 0;
+      const pin = hero.offsetHeight - innerHeight,
+        y = Math.max(0, scrollY);
+      if (y > hero.offsetHeight) return;
+      const p = Math.min(1, y / (pin * 0.92)),
+        e = ease(p);
+      wall.style.transform = 'scale(' + (1 - 0.38 * e).toFixed(4) + ')';
+      front.style.borderRadius = Math.min(46, p * 260).toFixed(1) + 'px';
+      const a = Math.max(0, 1 - p * 3.2);
+      say.style.transform = 'translate3d(0,' + (p * 130).toFixed(1) + 'px,0)';
+      say.style.opacity = a.toFixed(3);
+      say.style.visibility = a ? '' : 'hidden';
+      const b = Math.max(0, Math.min(1, (p - 0.72) / 0.2));
+      all.style.opacity = b.toFixed(3);
+      all.style.visibility = b ? 'visible' : '';
+    };
+    const ask = () => q || (q = requestAnimationFrame(move));
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
-    ask();
-    // عمق خفيف مع الماوس: الجدار أبعد من الكنب
-    if (matchMedia('(hover:hover) and (min-width:1024px)').matches) {
-      const far = $('.wall'),
-        nearBy = $('.sofas');
-      let x = 0,
-        y = 0,
-        X = 0,
-        Y = 0,
-        on = 0;
-      const ease = () => {
-        x += (X - x) * 0.07;
-        y += (Y - y) * 0.07;
-        far.style.transform = 'translate3d(' + (-x * 7).toFixed(2) + 'px,' + (-y * 3).toFixed(2) + 'px,0)';
-        nearBy.style.transform = 'translate3d(' + (x * 9).toFixed(2) + 'px,' + Math.abs(y * 5).toFixed(2) + 'px,0)';
-        on = Math.abs(X - x) + Math.abs(Y - y) > 0.004 ? requestAnimationFrame(ease) : 0;
-      };
-      hero.addEventListener('pointermove', e => {
-        X = e.clientX / innerWidth - 0.5;
-        Y = e.clientY / innerHeight - 0.5;
-        on = on || requestAnimationFrame(ease);
-      });
-    }
-    // الإنارة تتأرجح إذا انلمست
-    $$('.lamp').forEach((l, n) => {
-      const go = () => l.classList.add('swing');
-      l.addEventListener('animationend', () => l.classList.remove('swing'));
-      l.addEventListener('pointerenter', go);
-      l.addEventListener('pointerdown', go);
-      if (!n) setTimeout(go, 900);
+    move();
+  }
+
+  /* ---------- داخل الشاليه: الثابت مكتوب في الصفحة، والباقي يجي من config.js ---------- */
+  const clock = v =>
+    String(v)
+      .replace(/\s*ص\s*$/, ' am')
+      .replace(/\s*م\s*$/, ' pm');
+  const extras = () =>
+    [
+      has(C.maxGuests) && ['people', 'السعة', D.people(+C.maxGuests, 'ar'), 'Sleeps', D.people(+C.maxGuests, 'en')],
+      has(C.area) && ['size', 'المساحة', C.area + ' متر مربع', 'Area', C.area + ' m²'],
+      has(C.bathrooms) && ['tap', 'دورات المياه', String(C.bathrooms), 'Bathrooms', String(C.bathrooms)],
+      has(C.checkIn) && ['clock', 'الدخول', 'من ' + C.checkIn, 'Check-in', 'From ' + clock(C.checkIn)],
+      has(C.checkOut) && ['clock', 'الخروج', 'حتى ' + C.checkOut, 'Check-out', 'Until ' + clock(C.checkOut)],
+      ...list(C.amenities).map((a, n) => ['star', a, '', list(C.amenitiesEn)[n] || a, '']),
+    ].filter(Boolean);
+  function drawMore() {
+    const u = $('#more'),
+      x = extras();
+    u.textContent = '';
+    u.hidden = !x.length;
+    x.forEach(f => {
+      const l = el('li', 'ico');
+      l.append(icon(f[0]), el('b', '', f[1 + i() * 2]));
+      if (f[2 + i() * 2]) l.append(el('span', '', f[2 + i() * 2]));
+      u.append(l);
     });
   }
 
-  /* ---------- السؤال عن التوفر ---------- */
+  /* ---------- الجولة: كاميرا تتحرك داخل الصورة نحو كل تفصيل ----------
+     بيانات الغرف والنقاط في js/rooms.js، وكل صورة لها كاميرا واحدة */
+  const ROOMS = window.KANAF_TOUR,
+    CAM = {};
+  const stage = $('.stage'),
+    cams = $('.cams'),
+    tabs = $('.tabs'),
+    note = $('.note'),
+    tour = $('#tour'),
+    play = $('.play');
+  let room = 0,
+    spot = 0,
+    auto = !calm,
+    seen = false,
+    timer = 0;
+  const BEAT = 5200;
+  const aim = cut => {
+    const s = ROOMS[room].s[spot],
+      c = CAM[s[8]],
+      m = c.firstChild,
+      w = stage.clientWidth,
+      h = stage.clientHeight,
+      p = PICS[s[8]],
+      s0 = Math.max(w / p.w, h / p.h),
+      W = p.w * s0,
+      H = p.h * s0,
+      wide = innerWidth >= 900,
+      top = wide ? 84 : 0, // على الكمبيوتر: الأزرار فوق والشرح تحت، فالمشهد يتوسط اللي بينهما
+      low = wide ? note.offsetHeight + 24 : 0,
+      view = h - top - low;
+    const z = Math.max(1, Math.min(2.3, w / (s[6] * W), view / (s[7] * H)));
+    const ax = w / 2,
+      ay = top + view / 2;
+    const x = Math.min(0, Math.max(w - W * z, ax - s[4] * W * z)),
+      y = Math.min(0, Math.max(h - H * z, ay - s[5] * H * z));
+    c.classList.toggle('cut', !!cut);
+    m.style.width = W + 'px';
+    m.style.height = H + 'px';
+    m.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')';
+  };
+  const load = (r, s) => {
+    const q = ROOMS[r] && ROOMS[r].s[s],
+      m = q && CAM[q[8]].firstChild;
+    if (m && !m.src) set(m, q[8], '(min-width:900px) 130vw, 190vw');
+  };
+  function label() {
+    const r = ROOMS[room],
+      s = r.s[spot];
+    $('h3', note).textContent = r.n[i()];
+    $('#view').setAttribute('aria-label', r.n[i()]);
+    $('p', note).textContent = s[1 + i() * 2];
+    $$('button', $('.spots')).forEach((b, n) => b.setAttribute('aria-pressed', n === spot));
+    $$('button', tabs).forEach((b, n) => {
+      b.setAttribute('aria-selected', n === room);
+      b.tabIndex = n === room ? 0 : -1;
+    });
+  }
+  function drawSpots() {
+    const b = $('.spots');
+    b.textContent = '';
+    ROOMS[room].s.forEach((s, n) => {
+      const q = el('button', '', s[i() * 2]);
+      q.type = 'button';
+      q.onclick = () => {
+        stop();
+        go(room, n);
+      };
+      b.append(q);
+    });
+  }
+  // يوسّط الزر المختار في صفه إذا كان الصف أطول من الشاشة
+  const middle = (row, n) => {
+    const a = row.children[n].getBoundingClientRect(),
+      b = row.getBoundingClientRect();
+    if (row.scrollWidth > row.clientWidth) row.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: calm ? 'auto' : 'smooth' });
+  };
+  function go(r, s) {
+    const was = ROOMS[room].s[spot][8],
+      fresh = r !== room;
+    room = r;
+    spot = s;
+    load(r, s);
+    const pic = ROOMS[r].s[s][8];
+    for (const k in CAM) CAM[k].classList.toggle('on', k === pic);
+    if (fresh) {
+      drawSpots();
+      middle(tabs, r);
+    }
+    middle($('.spots'), s);
+    label();
+    aim(pic !== was);
+    setTimeout(() => (ROOMS[r].s[s + 1] ? load(r, s + 1) : load((r + 1) % ROOMS.length, 0)), 900);
+    beat();
+  }
+  const beat = () => {
+    clearTimeout(timer);
+    tour.classList.toggle('auto', auto && seen);
+    if (auto && seen)
+      timer = setTimeout(() => {
+        if (spot + 1 < ROOMS[room].s.length) go(room, spot + 1);
+        else go((room + 1) % ROOMS.length, 0);
+      }, BEAT);
+  };
+  const face = () => {
+    play.textContent = '';
+    play.append(icon(auto ? 'stop' : 'play'));
+    play.setAttribute('aria-label', tr(auto ? ['إيقاف الحركة', 'Pause'] : ['تشغيل الجولة', 'Play']));
+  };
+  const stop = () => {
+    auto = false;
+    face();
+    beat();
+  };
+  play.onclick = () => {
+    auto = !auto;
+    face();
+    beat();
+  };
+  tour.style.setProperty('--beat', BEAT + 'ms');
+  ROOMS.forEach(r =>
+    r.s.forEach(s => {
+      if (CAM[s[8]]) return;
+      const c = (CAM[s[8]] = el('div', 'cam')),
+        m = el('img');
+      m.alt = '';
+      m.decoding = 'async';
+      c.append(m);
+      cams.append(c);
+    }),
+  );
+  ROOMS.forEach((r, n) => {
+    const t = el('button');
+    t.type = 'button';
+    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-controls', 'view');
+    t.onclick = () => {
+      stop();
+      go(n, 0);
+    };
+    tabs.append(t);
+  });
+  tabs.addEventListener('keydown', e => {
+    const d = { ArrowLeft: L === 'en' ? -1 : 1, ArrowRight: L === 'en' ? 1 : -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    stop();
+    go((room + d + ROOMS.length) % ROOMS.length, 0);
+    tabs.children[room].focus();
+  });
+  $('.full').onclick = () => {
+    stop();
+    openBox(ROOMS[room].s[spot][8]);
+  };
+  cams.children[0].classList.add('on');
+  new IntersectionObserver(
+    q => {
+      const on = q[q.length - 1].isIntersecting;
+      if (on) load(room, spot);
+      if (on !== seen) {
+        seen = on;
+        beat();
+      }
+    },
+    { threshold: 0.35 },
+  ).observe(stage);
+  new IntersectionObserver(q => q.some(e => e.isIntersecting) && load(0, 0), { rootMargin: '900px 0px' }).observe(stage);
+  new ResizeObserver(() => aim(true)).observe(stage);
+  // سحب باليد على الجوال: يمين ويسار بين التفاصيل
+  let sx = null,
+    sy = 0;
+  stage.addEventListener('touchstart', e => ((sx = e.touches[0].clientX), (sy = e.touches[0].clientY)), { passive: true });
+  stage.addEventListener(
+    'touchend',
+    e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx,
+        dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      stop();
+      const d = dx > 0 === (L !== 'en') ? 1 : -1,
+        n = spot + d;
+      if (n >= 0 && n < ROOMS[room].s.length) go(room, n);
+      else {
+        const r = (room + d + ROOMS.length) % ROOMS.length;
+        go(r, d > 0 ? 0 : ROOMS[r].s.length - 1);
+      }
+    },
+    { passive: true },
+  );
+
+  /* ---------- التواريخ ---------- */
   const W = {
-    in: ['الوصول', 'Arrival'],
-    out: ['المغادرة', 'Departure'],
-    pick: ['اختر التاريخ', 'Choose a date'],
+    pick: ['اختر اليوم', 'Pick a day'],
     guests: ['الأشخاص', 'Guests'],
     less: ['أقل', 'Fewer'],
     more: ['أكثر', 'More'],
     ask: ['اسأل عن التوفر', 'Ask about dates'],
     send: ['أرسل في الواتساب', 'Send on WhatsApp'],
-    card: has(C.priceFrom) ? ['اسأل عن التوفر', 'Ask about availability'] : ['اسأل عن التوفر والسعر', 'Ask about availability and price'],
-    stay: ['المدة', 'Stay'],
-    name: ['الاسم', 'Name'],
-    note: ['ملاحظة', 'Note'],
-    notePh: ['وقت الوصول أو أي طلب', 'Arrival time, or any request'],
-    opt: ['اختياري', 'Optional'],
     dates: ['اختر التواريخ', 'Choose dates'],
     of: [' من ', ' of '],
-    fits: ['يتسع إلى ', 'Sleeps '],
     book: ['احجز من ', 'Book on '],
-    or: ['أو اسأل أولًا', 'Or ask first'],
     fine: [
       'الواتساب للأسئلة، والحجز والدفع من منصة حجز مرخصة.',
       'WhatsApp is for questions. Booking and payment happen on a licensed booking platform.',
@@ -158,108 +335,56 @@
   };
   const short = d => D.fmt(d, L, { weekday: 'short', day: 'numeric', month: 'short' }),
     ready = () => S.in && S.out;
-  const wa =
-    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.300 18.100L4 28l6.100-1.600A12 12 0 1 0 16 4zm6.900 16.900c-.3.800-1.700 1.600-2.400 1.600-.600.100-1.400.100-2.300-.100-4-1.200-6.600-4.800-6.800-5.100-.200-.300-1.600-2.200-1.600-4.200s1-2.900 1.400-3.300c.400-.400.800-.5 1.100-.5h.8c.3 0 .6 0 .9.700l1.200 2.800c.100.200.2.500 0 .8l-.5.8-.6.600c-.2.200-.4.400-.200.800.2.400 1 1.700 2.200 2.700 1.500 1.300 2.700 1.700 3.100 1.900.4.200.6.200.8-.100l1.200-1.400c.3-.4.600-.3.900-.200l2.700 1.300c.4.200.7.300.8.500.100.100.100.900-.2 1.700z"/></svg>';
-  const link = a => {
+  const out = a => {
     a.target = '_blank';
     a.rel = 'noopener';
     return a;
   };
-  function stepper() {
+  let syncs = [];
+  function drawSend() {
+    const b = $('#send');
+    b.textContent = '';
     const w = el('div', 'step'),
+      r = el('span'),
       m = el('button', '', '−'),
       o = el('output'),
       p = el('button', '', '+');
     m.type = p.type = 'button';
     m.onclick = () => D.set({ guests: S.guests - 1 });
     p.onclick = () => D.set({ guests: S.guests + 1 });
-    w.append(m, o, p);
-    w.sync = () => {
-      o.textContent = D.people(S.guests, L);
-      m.disabled = S.guests <= 1;
-      p.disabled = S.guests >= D.max;
-      m.setAttribute('aria-label', tr(W.less));
-      p.setAttribute('aria-label', tr(W.more));
-    };
-    return w;
-  }
-  const card = $('#card'),
-    dock = $('#dock');
-  let syncs = [];
-  function drawCard() {
-    card.textContent = '';
-    card.append(el('h3', '', tr(W.card)));
-    const dl = el('dl'),
-      rows = [
-        ['in', W.in],
-        ['out', W.out],
-        ['stay', W.stay],
-      ].map(([k, w]) => {
-        const d = el('div'),
-          v = el('dd');
-        d.append(el('dt', '', tr(w)), v);
-        dl.append(d);
-        return [k, v, d];
-      });
-    const g = el('div', 'field'),
-      st = stepper();
-    g.append(el('span', '', tr(W.guests)), st);
-    if (D.cap) g.append(el('small', '', tr(W.fits) + D.people(D.cap, L)));
-    const inp = (id, w, ph, tag, n) => {
-      const q = el('label', 'field'),
-        f = el(tag),
-        s = el('span', '', tr(w));
-      q.htmlFor = f.id = id;
-      s.append(el('em', '', tr(W.opt)));
-      f.maxLength = n;
-      f.value = S[id.slice(3)];
-      if (ph) f.placeholder = tr(ph);
-      if (tag === 'input') f.autocomplete = 'name';
-      else f.rows = 2;
-      f.oninput = () => D.set({ [id.slice(3)]: f.value });
-      q.append(s, f);
-      return q;
-    };
-    const a = link(el('a', 'btn'));
-    a.innerHTML = wa;
-    a.append(el('span', '', tr(W.send)));
+    m.setAttribute('aria-label', tr(W.less));
+    p.setAttribute('aria-label', tr(W.more));
+    r.append(m, o, p);
+    w.append(el('span', '', tr(W.guests)), r);
+    b.append(w);
     const P = [
       ['gathern', ['جاذر إن', 'Gathern']],
       ['airbnb', ['Airbnb', 'Airbnb']],
     ].filter(([k]) => /^https:\/\//.test(C[k] || ''));
-    card.append(dl, g, inp('my-name', W.name, null, 'input', 60), inp('my-note', W.note, W.notePh, 'textarea', 300));
-    if (P.length) {
-      const w = el('div', 'book');
-      P.forEach(([k, n]) => {
-        const b = link(el('a', 'btn', tr(W.book) + tr(n)));
-        b.href = C[k];
-        w.append(b);
-      });
-      w.append(el('p', '', tr(W.or)));
-      card.append(w);
-      a.classList.add('ghost');
-    }
-    card.append(a);
-    if (!P.length) card.append(el('p', 'fine', tr(W.fine)));
+    P.forEach(([k, n]) => {
+      const q = out(el('a', 'btn', tr(W.book) + tr(n)));
+      q.href = C[k];
+      b.append(q);
+    });
+    const a = out(el('a', P.length ? 'btn ghost' : 'btn'));
+    a.append(icon('wa'), el('span', '', tr(W.send)));
+    b.append(a);
+    if (!P.length) b.append(el('p', 'fine', tr(W.fine)));
     syncs.push(() => {
-      rows.forEach(([k, v, d]) => {
-        if (k === 'stay') {
-          d.hidden = !ready();
-          v.textContent = ready() ? D.nights(D.count(), L) : '';
-        } else {
-          const q = D.parse(S[k]);
-          v.textContent = q ? short(q) : tr(W.pick);
-          d.classList.toggle('set', !!q);
-        }
-      });
-      st.sync();
+      o.textContent = D.people(S.guests, L);
+      m.disabled = S.guests <= 1;
+      p.disabled = S.guests >= D.max;
       a.href = D.link(L);
+      $$('[data-v]').forEach(e => {
+        const d = D.parse(S[e.dataset.v]);
+        e.textContent = d ? short(d) : tr(W.pick);
+      });
     });
   }
   function drawDock() {
     const w = $('#dock-when'),
       g = $('#dock-go');
-    w.onclick = () => $('#dates').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    w.onclick = () => $('#pick').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     syncs.push(() => {
       w.textContent = '';
       const r = ready(),
@@ -273,36 +398,26 @@
         el('span', '', r ? D.fmt(D.parse(S.in), L, o) + D.T[L].to + D.fmt(D.parse(S.out), L, o) : D.people(S.guests, L)),
       );
       g.textContent = r ? tr(W.send) : tr(W.ask);
-      if (r) link(g).href = D.link(L);
+      if (r) out(g).href = D.link(L);
       else {
         g.removeAttribute('target');
-        g.href = '#dates';
+        g.href = '#pick';
       }
     });
   }
 
-  /* ---------- معرض الصور ---------- */
+  /* ---------- المعرض ---------- */
   const lb = $('#box'),
     reel = $('.reel', lb);
-  // الضغط السريع يتقدم من آخر هدف، وليس من مكان الحركة الحالي
-  const pager = (box, now, go) => {
-    let aim = null,
-      at = 0;
-    box.addEventListener('pointerdown', () => (aim = null));
-    return d => {
-      const t = performance.now();
-      aim = go((aim !== null && t - at < 1200 ? aim : now()) + d);
-      at = t;
-    };
-  };
   function fillBox() {
     reel.textContent = '';
     ALL.forEach(k => {
       const f = el('figure'),
         m = el('img');
       m.loading = 'lazy';
-      m.src = img(k);
       m.alt = tr(SHOTS[k]);
+      set(m, k, '(min-width:900px) 90vh, 96vw');
+      m.style.setProperty('--a', PICS[k].w / PICS[k].h);
       f.append(m);
       reel.append(f);
     });
@@ -321,66 +436,55 @@
     });
     return b;
   };
-  const label = () => {
+  const title = () => {
     const n = now();
     $('.box-top b').textContent = tr(SHOTS[ALL[n]]);
     $('.box-top span').textContent = n + 1 + tr(W.of) + ALL.length;
   };
-  // scrollTo وليس scrollBy: المتصفح يوقف scrollBy عند أول صورة يمر عليها
   const to = (n, smooth) => {
     const f = reel.children[(n + ALL.length) % ALL.length],
       a = f.getBoundingClientRect(),
       c = reel.getBoundingClientRect();
     reel.scrollTo({ left: reel.scrollLeft + a.left + a.width / 2 - c.left - c.width / 2, behavior: smooth && !calm ? 'smooth' : 'instant' });
   };
-  const turnBox = pager(reel, now, n => {
-    const m = (n + ALL.length) % ALL.length;
-    to(m, m === n);
-    return m;
-  });
+  let aimN = null,
+    at = 0;
+  reel.addEventListener('pointerdown', () => (aimN = null));
+  const turn = d => {
+    const t = performance.now(),
+      n = (aimN !== null && t - at < 1200 ? aimN : now()) + d;
+    aimN = (n + ALL.length) % ALL.length;
+    at = t;
+    to(aimN, aimN === n);
+  };
   function openBox(k) {
     if (!reel.children.length) fillBox();
     lb.showModal();
     to(ALL.indexOf(k));
-    label();
+    title();
   }
   let lt = 0;
-  reel.addEventListener(
-    'scroll',
-    () => {
-      if (!lt)
-        lt = requestAnimationFrame(() => {
-          lt = 0;
-          label();
-        });
-    },
-    { passive: true },
-  );
+  reel.addEventListener('scroll', () => lt || (lt = requestAnimationFrame(() => ((lt = 0), title()))), { passive: true });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-k]');
     if (b) openBox(b.dataset.k);
   });
   $('.x', lb).onclick = () => lb.close();
-  $('.nx', lb).onclick = () => turnBox(1);
-  $('.pv', lb).onclick = () => turnBox(-1);
-  lb.addEventListener('click', e => {
-    if (e.target.tagName === 'FIGURE') lb.close();
-  });
+  $('.nx', lb).onclick = () => turn(1);
+  $('.pv', lb).onclick = () => turn(-1);
+  lb.addEventListener('click', e => e.target.tagName === 'FIGURE' && lb.close());
   lb.addEventListener('keydown', e => {
     const s = { ArrowLeft: L === 'en' ? -1 : 1, ArrowRight: L === 'en' ? 1 : -1 }[e.key];
     if (s) {
       e.preventDefault();
-      turnBox(s);
+      turn(s);
     }
   });
 
   /* ---------- النصوص واللغة ---------- */
-  $$('[data-en]').forEach(e => {
-    e.dataset.ar = e.innerHTML;
-  });
-  $$('[data-en-label]').forEach(e => {
-    e.dataset.arLabel = e.getAttribute('aria-label');
-  });
+  $$('[data-en]').forEach(e => (e.dataset.ar = e.innerHTML));
+  $$('[data-en-label]').forEach(e => (e.dataset.arLabel = e.getAttribute('aria-label')));
+  $$('[data-en-alt]').forEach(e => (e.dataset.arAlt = e.alt));
   let cal = null;
   const sync = () => syncs.forEach(f => f());
   function paint() {
@@ -388,10 +492,9 @@
       h = document.documentElement;
     h.lang = L;
     h.dir = en ? 'ltr' : 'rtl';
-    $$('[data-en]').forEach(e => {
-      e.innerHTML = en ? e.dataset.en : e.dataset.ar;
-    });
+    $$('[data-en]').forEach(e => (e.innerHTML = en ? e.dataset.en : e.dataset.ar));
     $$('[data-en-label]').forEach(e => e.setAttribute('aria-label', en ? e.dataset.enLabel : e.dataset.arLabel));
+    $$('[data-en-alt]').forEach(e => (e.alt = en ? e.dataset.enAlt : e.dataset.arAlt));
     $$('.lang').forEach((b, n) => {
       b.textContent = n ? (en ? 'العربية' : 'English') : en ? 'ع' : 'EN';
       b.lang = en ? 'ar' : 'en';
@@ -399,20 +502,10 @@
     });
     document.title = en ? 'Kanaf chalet | Furnished chalet for daily rent' : 'شاليه كنف | شاليه مفروش للإيجار اليومي';
     const city = en ? C.cityEn || C.city : C.city,
-      cost = has(C.priceFrom) ? (en ? 'From SAR ' + C.priceFrom + ' per night' : 'من ' + C.priceFrom + ' ريال لليلة') : '';
-    // المدينة ثم السعر تحت العنوان، لو انكتبت
-    const p = $('#price'),
-      line = [has(city) && city, cost].filter(Boolean);
-    p.hidden = !line.length;
-    p.textContent = '';
-    line.forEach(t => p.append(el('span', '', t)));
-    const s = $('#sheet');
-    s.textContent = '';
-    sheet().forEach(r => {
-      const d = el('div');
-      d.append(el('dt', '', r[i() * 2]), el('dd', '', r[1 + i() * 2]));
-      s.append(d);
-    });
+      cost = has(C.priceFrom) ? (en ? 'From SAR ' + C.priceFrom + ' per night' : 'من ' + C.priceFrom + ' ريال لليلة') : '',
+      line = [has(city) && city, cost].filter(Boolean).join(en ? ' · ' : ' · ');
+    $('#price').hidden = !line;
+    $('#price').textContent = line;
     const map = /^https:\/\//.test(C.mapUrl || ''),
       place = map || has(city);
     $('#place').hidden = !place;
@@ -420,70 +513,59 @@
     $('#where').textContent = city || '';
     $('#map').hidden = !map;
     if (map) $('#map').href = C.mapUrl;
-    const n = $('#links');
-    n.textContent = '';
-    if (has(C.whatsapp)) {
-      const a = link(el('a', '', en ? 'WhatsApp' : 'واتساب'));
-      a.href = 'https://wa.me/' + String(C.whatsapp).replace(/\D/g, '');
-      n.append(a);
-    }
-    if (/^https:\/\//.test(C.instagram || '')) {
-      const a = link(el('a', '', en ? 'Instagram' : 'إنستقرام'));
-      a.href = C.instagram;
-      n.append(a);
-    }
-    $('#legal').textContent = has(C.licence) ? (en ? 'Licence no. ' : 'رقم الترخيص ') + C.licence : '';
+    drawMore();
+    [...tabs.children].forEach((b, n) => (b.textContent = ROOMS[n].t[i()]));
+    drawSpots();
+    label();
+    face();
+    aim(true);
     syncs = [];
-    drawCard();
+    drawSend();
     drawDock();
-    if (reel.children.length) fillBox();
+    const ln = $('#links');
+    ln.textContent = '';
+    [
+      ['instagram', ['انستقرام', 'Instagram']],
+      ['gathern', ['جاذر إن', 'Gathern']],
+      ['airbnb', ['Airbnb', 'Airbnb']],
+    ].forEach(([k, n]) => {
+      if (/^https:\/\//.test(C[k] || '')) {
+        const a = out(el('a', '', tr(n)));
+        a.href = C[k];
+        ln.append(a);
+      }
+    });
+    $('#legal').textContent = has(C.licence) ? (en ? 'Licence no. ' : 'رقم الترخيص ') + C.licence : '';
     if (cal) cal.lang(L);
+    else cal = D.Calendar($('#cal'), { lang: L, wide: () => false });
+    reel.textContent = '';
+    $$('.box-top b, .box-top span').forEach(e => (e.textContent = ''));
     sync();
   }
   D.on(sync);
   $$('.lang').forEach(
     b =>
       (b.onclick = () => {
-        L = L === 'ar' ? 'en' : 'ar';
+        L = L === 'en' ? 'ar' : 'en';
         paint();
       }),
   );
   paint();
-  cal = D.Calendar($('#cal'), { lang: L, wide: () => innerWidth >= 1180 || (innerWidth >= 700 && innerWidth < 900) });
 
-  /* الشريط العلوي يبيّض بعد الواجهة، وقسم الصفحة الحالي في القائمة، والشريط السفلي بين الواجهة وبطاقة السؤال */
-  const bar = $('#bar'),
-    seen = { hero: true, dates: false, card: false },
-    docks = () => dock.classList.toggle('off', seen.hero || seen.card || (seen.dates && !ready()));
-  new IntersectionObserver(
-    q => {
-      seen.hero = q[q.length - 1].isIntersecting;
-      bar.classList.toggle('on', !seen.hero);
-      docks();
-    },
-    { rootMargin: '-76px 0px 0px' },
-  ).observe(hero);
-  new IntersectionObserver(q => {
-    const e = q[q.length - 1];
-    seen.card = e.isIntersecting || e.boundingClientRect.top < 0;
-    docks();
-  }).observe(card);
-  // جنب التقويم الشريط ما له داعي إلا بعد اختيار التواريخ، وقتها يصير زر الإرسال
-  new IntersectionObserver(
-    q => {
-      seen.dates = q[q.length - 1].isIntersecting;
-      docks();
-    },
-    { rootMargin: '0px 0px -50% 0px' },
-  ).observe($('#dates'));
-  D.on(docks);
-  docks();
-  const spy = new IntersectionObserver(
-    q =>
-      q.forEach(e => {
-        if (e.isIntersecting) $$('#bar nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
-      }),
-    { rootMargin: '-40% 0px -55% 0px' },
-  );
-  $$('main>section').forEach(s => spy.observe(s));
+  /* شريط الجوال: يطلع بعد الواجهة ويختفي عند التقويم إلا إذا اكتملت التواريخ */
+  const dock = $('#dock'),
+    near = { hero: true, dates: false },
+    show = () => dock.classList.toggle('up', !near.hero && (!near.dates || !!ready()) && !near.send);
+  const eye = (s, k, m) =>
+    new IntersectionObserver(
+      q => {
+        near[k] = q[q.length - 1].isIntersecting;
+        show();
+      },
+      { rootMargin: m || '0px' },
+    ).observe($(s));
+  eye('#hero', 'hero', '-40% 0px 0px');
+  eye('.panel', 'dates', '-30% 0px -30%');
+  eye('#send', 'send');
+  D.on(show);
 })();
