@@ -153,8 +153,8 @@
       W = p.w * s0,
       H = p.h * s0,
       wide = innerWidth >= 900,
-      top = wide ? 84 : 0, // على الكمبيوتر: الأزرار فوق والشرح تحت، فالمشهد يتوسط اللي بينهما
-      low = wide ? note.offsetHeight + 24 : 0,
+      top = wide ? 84 : 0, // الشرح فوق الصورة من تحت، وعلى الكمبيوتر الأزرار فوقها بعد، فالمشهد يتوسط اللي بينهما
+      low = wide ? note.offsetHeight + 24 : $('p', note).offsetHeight + 10,
       view = h - top - low;
     const z = Math.max(1, Math.min(2.3, w / (s[6] * W), view / (s[7] * H)));
     const ax = w / 2,

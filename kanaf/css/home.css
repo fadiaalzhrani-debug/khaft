@@ -431,7 +431,7 @@ h1 {
   object-position: 66% 50%;
 }
 .c img {
-  object-position: 28% 50%;
+  object-position: 30% 64%;
 }
 .d img {
   object-position: 30% 60%;
@@ -455,6 +455,7 @@ h1 {
 .lab span,
 .ico span {
   display: block;
+  text-wrap: balance;
   font-size: 15px;
   line-height: 1.6;
   color: #5b5249;
@@ -1122,13 +1123,11 @@ footer nav button:hover {
     grid-column: span 1;
     aspect-ratio: 5/7;
   }
-  .b img,
-  .c img {
+  .b img {
     object-position: 17% 50%;
   }
   .c img {
-    top: auto;
-    height: 128%;
+    object-position: 30% 50%;
   }
   #facts .ico {
     grid-column: span 1;
@@ -1149,7 +1148,7 @@ footer nav button:hover {
   .stage {
     height: auto;
     aspect-ratio: 4/5;
-    max-height: 76vh;
+    max-height: max(300px, calc(100vh - 292px));
     width: 100%;
   }
   .tabs {
@@ -1170,15 +1169,12 @@ footer nav button:hover {
     top: 12px;
   }
   .note {
-    padding-top: 18px;
-    display: flex;
-    flex-direction: column;
+    padding-top: 14px;
   }
   .note h3 {
     display: none;
   }
   .note .spots {
-    order: 1;
     margin: 0 calc(var(--g) * -1);
     padding-inline: var(--g);
     flex-wrap: nowrap;
@@ -1192,14 +1188,34 @@ footer nav button:hover {
     flex: none;
   }
   .note p {
-    order: 2;
-    margin-top: 14px;
+    position: absolute;
+    z-index: 3;
+    inset-inline-start: 10px;
+    bottom: 68px;
+    max-width: calc(100% - 20px);
+    min-height: 0;
+    padding: 9px 17px 11px;
+    border-radius: 21px;
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    font-size: 15px;
+    line-height: 1.6;
     color: var(--ink);
   }
   #dates figure {
     position: relative;
     inset: 0;
-    height: min(104vw, 620px);
+    aspect-ratio: 11/15;
+  }
+  #dates figure img {
+    object-position: 50% 100%;
+  }
+  @media (min-width: 600px) {
+    #dates figure {
+      aspect-ratio: auto;
+      height: min(560px, 92vh);
+    }
   }
   .panel {
     margin: -84px auto 0;
